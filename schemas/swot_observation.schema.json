@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ASU-CSE-573-Group-11/trendscout-ai/schemas/swot_observation.schema.json",
+  "title": "TrendScout SWOT observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "company_id",
+    "company_name",
+    "category",
+    "swot_category",
+    "feature_id",
+    "raw_value",
+    "statement",
+    "evidence"
+  ],
+  "properties": {
+    "company_id": {"type": "string", "minLength": 1},
+    "company_name": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "minLength": 1},
+    "swot_category": {
+      "type": "string",
+      "enum": ["strength", "weakness", "opportunity", "threat"]
+    },
+    "feature_id": {"type": "string", "minLength": 1},
+    "raw_value": {"type": "number"},
+    "statement": {"type": "string", "minLength": 1},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "record_ids", "source_urls", "note"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "record_ids": {"type": "array", "items": {"type": "string"}},
+          "source_urls": {
+            "type": "array",
+            "items": {"type": "string", "format": "uri"}
+          },
+          "note": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

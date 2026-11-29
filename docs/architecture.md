@@ -12,8 +12,9 @@ TrendScout AI treats claims, time, and evidence as first-class objects. A genera
 4. **Extract:** identify entities, events, relations, claims, and supporting text passages.
 5. **Resolve and validate:** align aliases, check ontology constraints, and preserve provenance and temporal fields.
 6. **Store and index:** load structured claims into the temporal graph and passages into lexical and dense indexes.
-7. **Retrieve:** combine Cypher traversal, BM25, and dense retrieval according to the query type and time window.
-8. **Answer:** return a cited response with an evidence state and graph path, or explicitly report insufficient evidence.
+7. **Analyze:** derive structured SWOT features and discover two comparative dimensions with standardized PCA; retain company-level feature contributions and their evidence paths.
+8. **Retrieve:** combine Cypher traversal, BM25, and dense retrieval according to the query type and time window.
+9. **Answer:** return a cited response with an evidence state and graph path, or explicitly report insufficient evidence; the interface also exposes the evidence-grounded positioning matrix.
 
 ## Component boundaries
 
@@ -24,6 +25,7 @@ TrendScout AI treats claims, time, and evidence as first-class objects. A genera
 | Ontology/validation | Candidate graph objects | Validated RDF/graph objects and SHACL report |
 | Graph | Validated entities, relations, and claims | Neo4j graph and reproducible query results |
 | Retrieval | User question, time window, and indexes | Ranked passages and graph paths |
+| Competitive positioning | Frozen documentary, jobs, and GitHub observations | PCA coordinates, loadings, coverage, and evidence-linked explanations |
 | Interface | Retrieved evidence bundle | Cited answer, evidence state, or abstention |
 | Evaluation | Frozen snapshot and test questions | Metrics, errors, ablations, and latency report |
 

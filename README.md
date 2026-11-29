@@ -19,11 +19,11 @@ The system is designed to answer not only *what is trending?*, but also *why is 
 
 ## Current status
 
-The repository has a frozen 18-company cohort, a named-source registry, Sueda's news/company/public-voice collectors, origin clustering, a BM25 baseline, and an evaluation design. Ontology, the temporal graph, weekly activity features with an EWMA baseline, dense retrieval, query routing, and the conversational interface are in place. Greenhouse/Lever/GitHub collectors are present. Two real-source evaluation studies have 2,520 source-reviewed relevance judgments and 224 saved answer bundles with retrieval/citation scores. The current dense run uses lexical hashing; semantic dense and temporal multi-hop performance remain to be measured. A [mixed-source follow-up](evaluation/mixed/README.md) adds funding, jobs, and weekly GitHub evidence, 196 further answers, and three ablations with graph/RDF/SHACL integration. See [the per-person status and remaining work](docs/final-evaluation-status.md).
+The repository has a frozen 18-company cohort, a named-source registry, documentary, jobs, and GitHub observations, origin clustering, a temporal knowledge graph, weekly EWMA features, hybrid retrieval, query routing, and a conversational interface. Two real-source retrieval studies contain 2,520 source-reviewed relevance judgments and 224 saved answer bundles. A separate closure artifact records a semantic encoder run, while the scored comparison correctly retains lexical hashing as a second lexical baseline. The graph projection contains 866 nodes and 2,308 edges and conforms to the project SHACL shapes. An evidence-grounded [competitive positioning analysis](evaluation/competitive-positioning/README.md) converts 131 structured SWOT observations into two PCA-discovered dimensions and preserves the evidence behind every plotted coordinate.
 
 The submitted proposal is available at [`docs/proposal/TrendScout_AI_Project_Proposal_G11_P5.pdf`](docs/proposal/TrendScout_AI_Project_Proposal_G11_P5.pdf). The live work division is [`docs/project-plan.md`](docs/project-plan.md).
 
-Sueda’s current source coverage, independent-review status, and actual pilot counts are recorded in [the completion report](evaluation/submission/sueda-completion.json). Reproduction commands are in [the final report](docs/final-report.md).
+Sueda’s current source coverage, independent-review status, and actual pilot counts are recorded in [the completion report](evaluation/submission/sueda-completion.json). The Canvas-ready 5–10 page report source is in [`docs/final-report-5-10-pages.md`](docs/final-report-5-10-pages.md); the longer technical paper remains available as [`docs/final-report-submission.md`](docs/final-report-submission.md).
 
 The current [submission review](docs/submission-review.md) records contribution evidence, license/access findings, pilot enrollment, and the local review archive.
 
@@ -46,6 +46,7 @@ The [team progress review](evaluation/submission/team-progress.json) lists each 
 - `graph/` — Neo4j loading and graph-query code
 - `signals/` — weekly activity features and the EWMA trend baseline
 - `retrieval/` — BM25, dense retrieval, and query routing
+- `analysis/` — evidence-grounded SWOT feature extraction and PCA positioning
 - `interface/` — conversational interface and citation display
 - `evaluation/` — test sets, metrics, baselines, and ablations
 - `data/` — local data layout; raw datasets are not committed by default
@@ -82,6 +83,13 @@ Temporal knowledge graph + evidence ledger + document index
 Hybrid retrieval -> cited answer, qualification, or abstention
 ```
 
+The comparative view is reproduced with:
+
+```bash
+python -m analysis build
+python -m analysis check
+```
+
 See [`docs/architecture.md`](docs/architecture.md) for the component boundaries and [`docs/project-plan.md`](docs/project-plan.md) for milestones and ownership.
 
 ## Data and access rules
@@ -102,7 +110,11 @@ See [`docs/architecture.md`](docs/architecture.md) for the component boundaries 
 - [Weekly features, trends, and the interface](docs/faisal-trends-and-retrieval.md)
 - [Contribution conventions](docs/contributing.md)
 - [Repository governance and review policy](docs/governance.md)
+- [Canvas-ready final report source](docs/final-report-5-10-pages.md)
+- [Canvas-ready final report PDF](docs/Group11-Project5-F26-Final%20Project%20Report.PDF)
+- [Extended technical report](docs/final-report-submission.md)
+- [Competitive positioning method and artifacts](evaluation/competitive-positioning/README.md)
 
 ## License
 
-No reuse license has been selected yet. Until the team approves one, all rights remain with the project contributors. Third-party datasets, APIs, models, and libraries retain their own terms.
+Team-authored repository code is released under the [MIT License](LICENSE). Third-party datasets, APIs, models, and libraries retain their own terms; source and license boundaries are documented in the final report.
