@@ -4,6 +4,29 @@ Reviewed: 21 November 2026 (America/Phoenix). Ownership follows
 [the project plan](project-plan.md). Items below describe repository outputs
 and missing measurements; a `human` filename is not a missing deliverable.
 
+## 29 November close-out update
+
+The final submission paper is maintained separately from this evidence notebook
+at [`docs/final-report-submission.md`](final-report-submission.md). It preserves
+the frozen retrieval, graph, historical-coverage, and pilot results; it does not
+convert remaining limitations into completed claims.
+
+Instructor feedback on comparative SWOT analysis is implemented in
+[`evaluation/competitive-positioning`](../evaluation/competitive-positioning/README.md).
+The deterministic build derives 131 evidence-linked observations for all 18
+companies, validates them against `schemas/swot_observation.schema.json`, and
+uses standardized PCA to discover two axes. PC1 explains 25.03% of feature
+variance and PC2 explains 20.66% (45.69% combined). Every company row retains
+feature coverage, the largest per-axis contributions, and the evidence paths
+behind observed features. The matrix is explicitly descriptive, not a rating or
+investment recommendation.
+
+```bash
+python -m analysis build
+python -m analysis check
+python -m pytest tests/test_competitive_positioning.py
+```
+
 Pilot collection is complete: P01–P05 each submitted six tasks (30/30), with
 three tasks per condition. The second task-key review and team source-assisted adjudication are recorded;
 final grading is complete for observed fields. See the [validated live-source summary](../evaluation/real/pilot-session/response-summary.json)

@@ -1,237 +1,163 @@
-# Group 11 demo — Monday 23 November 2026
+# Group 11 live demo plan — 23 November 2026
 
-TrendScout AI, Project 5. Class demo is about 12 minutes on Zoom.
-The deck must be about 10 slides. One person uploads it before or on 23 November.
+TrendScout AI, Project 5. About 12 minutes on Zoom. One person drives the terminal. Sueda narrates the study. Mehmet narrates the graph.
 
-Submission name:
+Rehearsed on this machine the morning of 23 November. Neo4j is currently the clean five-company graph: 170 nodes, 466 relationships. The page is already being served at http://127.0.0.1:8770/demo.html.
 
-`Group11-Project5-FA26-Group-DEMO-Presentation.pdf`
+The October 28 progress deck is not this demo. Slides come after this run.
 
-GitHub link, required on the last slide:
+## Twelve-minute clock
 
-https://github.com/ASU-CSE-573-Group-11/trendscout-ai
+| Clock | Who | What the audience sees | What to say |
+|---|---|---|---|
+| 0:00–0:45 | Sueda | Title | Group 11. Evidence-calibrated temporal market intelligence. Members: Sueda Sen, Mehmet Aksit, Vidya Sagar Dudekula, Faisal Barkat Khorasi. |
+| 0:45–2:00 | Sueda | Problem | Public signals repeat each other and disagree on dates. The system keeps a claim, its time, and its source separate from the wording of the answer. If the evidence is thin, the answer is qualified or refused. |
+| 2:00–3:30 | Mehmet | Architecture | Collectors write normalized records. Claims go into a temporal graph. Passages go into BM25 and a dense index. The answer model is extractive in this demo. It does not choose the evidence state. |
+| 3:30–5:00 | Sueda | Data against the proposal | Read the comparison below. Say the misses out loud. |
+| 5:00–8:00 | Mehmet | `demo.html` | Scroll the live-match banner, the 170 / 466 counts, and the two charts. |
+| 8:00–10:30 | Sueda | Measured findings | Read only the numbers in the findings section. |
+| 10:30–11:30 | Mehmet | One fixture question, if time remains | Say that the URLs are the committed fixture, not the 18-company graph. |
+| 11:30–12:00 | Sueda | Close | GitHub link. Final report is a separate assignment, due 9 December. |
 
-The October 28 file `TrendScout_AI_Group11.pptx` is a progress deck.
-It does not yet match the demo rubric below. Do not present that file unchanged.
+## Proposal versus what we can defend
 
-## What the demo grade asks for
+The proposal is `TrendScout_AI_Project_Proposal_G11_P5.pdf`. This is the check against that document.
 
-Weight: 15% of the course grade. Live demo or screenshots are both allowed.
+| Proposal | What exists now | Say this |
+|---|---|---|
+| 15–20 startups in agent infrastructure and developer tools | 18 companies, frozen in `data/registry/cohort.json` | Met |
+| Evidence states: emerging, corroborated, stale, disputed | Implemented. The fixture answer below is qualified as emerging. | Met as a mechanism |
+| Neo4j, RDF/Turtle, PROV-O, SHACL, Cypher, SPARQL | Built. SHACL passes on the 18-company graph. | Met |
+| BM25, hashing dense, graph-only, hybrid, ablations | Four conditions are scored | Met for the lexical comparison |
+| Two annotators, agreement reported | Sueda and Mehmet. Cohen's kappa 1.0 on entities and relations in both rounds. | Met |
+| Pilot, 5–8 people | 30 of 30 responses. Five people, six tasks each. | Collection met. Do not claim a measured trust effect. |
+| 20–40 funding events | 18-company graph has 3 `FundingRound` nodes | Not met |
+| 150–300 job observations from Greenhouse and Lever | 147 job-listing nodes, capped at 25 latest unique listings per company. Greenhouse is filled for Browserbase and Sourcegraph only. No Lever board was in the audit. | Partial, and say so |
+| 20–35 GitHub repositories | 18 repository nodes, plus weekly history for the cohort | Inside the range at the company level |
+| 120–180 news and public-voice documents | The scored release snapshot is 45 documents. The demo page is those five companies. | Smaller than proposed |
+| Wikidata and SEC corroboration | Not built | Do not mention it |
+| Transformer NER and LDA | Not the running extraction or topic baseline | Do not mention them |
+| Dense retrieval with a semantic encoder in the comparison table | The scored `dense` column is hashing. One separate MiniLM run exists: `semantic: true`, 384 dimensions, 45 passages. | Say both facts |
+| Higher temporal multi-hop accuracy than the best non-graph baseline | Not measured on the original 28 questions | Do not claim the primary success criterion |
+| Trend Precision@5 of at least 0.70 | Not measured | Do not claim it |
+| Unsupported claims under 10% and 90% valid evidence | Automatic bookkeeping can print 0.0. That does not prove a source semantically supports the sentence. | Do not treat 0.0 as the success criterion |
 
-| Required topic | Slides | Points | What we have now | What Monday still needs |
-|---|---|---|---|---|
-| Cover: group number, title, members | 1 | — | Slide 1 exists, dated 28 October, labeled "progress" | Retitle it as the 23 November demo |
-| Problem definition | 1 | 1 | Slide 2 is usable | Keep it |
-| System architecture and algorithms | 1–2 | 2 | Slides 7–11 describe the design | Add what is actually running: evidence check before the language model, hybrid retrieval, Neo4j graph |
-| Datasets: description, size, preprocessing | 1 | 1 | Slides 5–6 describe the plan | Replace with the frozen sizes below |
-| Evaluations: metrics, experiments, preliminary findings | 1–2 | 5 | Slide 12 is still a plan | This is the main gap. Put measured results on the slide |
-| UI or visualization | 1–2 | 5 | No screenshot of `demo.html` | Screenshot the coverage charts. This is the other main gap |
-| Project plan, deadlines, division of work | 1 | 1 | Slide 13 says the prototype does not exist yet | Replace that sentence. State who finished what and what is still open |
-| GitHub link | last slide | — | Link is buried on slide 13 | Make it the last slide |
+Hiring history, separate from the graph: 15 of 18 companies have a paired official job-list population. CrewAI, Replicate, and Weights & Biases do not. A job node is a public listing, not a hire.
 
-Final report is a different assignment. It is due 9 December, 5–10 pages, IEEE format, 20% of the grade. Do not try to finish that report inside this demo.
+## Findings to read
 
-## Numbers to put on the dataset and evaluation slides
+Original 28 project questions, judged against the release corpus: Precision@5 and MRR@5 are 0 for BM25, hashing, and hybrid. The corpus has no passage that establishes those requested facts. Recall@5 is undefined. That is a coverage result.
 
-- Frozen cohort: 18 companies. Inclusion and exclusion reasons are in `data/registry/cohort.json`.
-- Independent annotation: Cohen's kappa 1.0 for entities and relations, release round and mixed round.
-- Pilot: 30 of 30 responses. Five participants, six tasks each.
-- Hiring: 15 of 18 companies have a paired official job-list population. CrewAI, Replicate, and Weights & Biases do not.
-- Five-company demo graph: 170 nodes, 466 relationships. Offline summary matches live Neo4j.
-- Eighteen-company graph: 866 nodes, 2,308 edges. SHACL passes. Offline summary matches live Neo4j.
-- A job node is a public listing, not a completed hire.
-- Scored dense runs use hashing, not a sentence-transformer encoder.
-- Primary temporal-question accuracy is not measured yet. Say that plainly.
+Separate release-fact lookup, 28 questions, one supporting document each, so Precision@5 cannot exceed 0.2:
 
-## Reviewer comments and where they belong
+| Condition | P@5 | Recall@5 | What it means |
+|---|---:|---:|---|
+| BM25 | 0.1929 | 0.9643 | 27 of 28 target documents |
+| hybrid | 0.1929 | 0.9643 | same 27, ranked later than BM25 |
+| hashing dense | 0.1643 | 0.8214 | 23 of 28 |
 
-These comments are already answered in the October deck or in the repo. Keep one short slide if there is time. They are not a substitute for the findings slide.
+Graph-only does not cite those release documents, so it does not win this lookup. No graph advantage is established here.
 
-- Evidence ledger stays separate from the language model, so the model does not decide the evidence state. The reviewer called this separation useful. A four-quadrant SWOT grid is optional. It is not on the demo rubric. Use it in the December report if we want it.
-- EWMA: `s_t = 0.4 x_t + 0.6 s_{t-1}`. Rolling z-score uses the previous eight weeks and excludes week t. A candidate alert needs `z_t >= 2`, a rising EWMA, and two independent evidence clusters. These formulas are on current slide 10. Label them as the method, not as measured project results.
-- Material disagreement: amount differs by more than 10%, or date differs by more than 7 days. Stale: a newer snapshot supersedes the claim, two refresh windows are missed, or `valid_to` expires. A historical event does not become stale only because time passes. Current slide 9.
-- Trust pilot: 5 participants, 6 tasks each, 30 of 30 collected. The participant classifies the answer, selects evidence, and decides whether the system should answer or abstain. Free-text explanations were not collected.
-- Cohort rule: 15–20 agent-infrastructure or developer-tool companies, stable name and domain, public evidence, frozen before scoring. We froze 18.
+Local latency on the 28-question fixture run is a few milliseconds. The eight-second target is not a meaningful result for the extractive provider.
 
-## Speaking script
+## Rehearsal, 23 November morning
 
-### Sueda — what I closed
+Every `python -m` command was run from `/Users/suedasen/Desktop/trendscout-ai` with `.venv` active.
 
-- The cohort is frozen at 18 companies.
-- Mehmet and I both finished independent annotation.
-- Cohen's kappa is 1.0 on entities and relations, in both rounds.
-- The pilot is complete: 30 of 30 responses, five people, six tasks each.
-- Hiring history is paired for 15 of 18 companies.
-- Langfuse and Continue use archived Ashby boards.
-- CrewAI, Replicate, and Weights & Biases do not have a second complete board. I am not calling those weekly hiring trajectories.
-- Team code is under the MIT `LICENSE` at the repository root.
+| Step | Result |
+|---|---|
+| `python -m evaluation.real_graph_integration check` | `status: ok` |
+| Five-company live demo | `offline_and_live_demo_complete`, `live_matches_offline: true`, 170 / 466 |
+| http://127.0.0.1:8770/demo.html | Green banner: live Neo4j matches the committed offline graph. Charts render. LangChain has 24 source-excerpt claims. The right-hand chart shows LangChain with 17 observed records. |
+| 18-company load | `payload_verified: true`, 866 nodes, 2,308 edges. Label counts matched the payload only after the database was emptied first. |
+| 18-company live demo | `live_matches_offline: true` |
+| One hybrid fixture question | Intent `mixed_temporal`, window 14 September 2026 through 2 November 2026, evidence state `emerging`, qualified because the strongest claim has one independent origin. Total latency about 8 ms. Citations use `boards.example.com` and `techcrunch.example.com`. |
 
-### Mehmet — what he closed
+The loader merges by id. It does not delete leftover nodes. After the 18-company load, loading the five-company file left the old nodes in Neo4j. The database was cleared and the five-company graph was loaded again, so the room is back at the start of the script.
 
-- Temporal ontology, Neo4j schema and loader, RDF and PROV-O export, SHACL, Cypher, and SPARQL competency queries.
-- Five-company live demo: 170 nodes and 466 relationships. The live Neo4j summary matches the offline file.
-- Eighteen-company graph: 866 nodes and 2,308 edges. SHACL passes. The same offline and live match holds.
-- A job node is an observed listing, not a hire.
+## Commands for the live run
 
-### Vidya — what is done, and what is still yours
-
-- Greenhouse, Lever, and GitHub collectors are in the repo and tested.
-- Retry, pagination, and the access notes are done.
-- `greenhouse_board` and `lever_site` are still null for all 18 companies in `data/registry/cohort.json`.
-- The board audit already shows Greenhouse for Browserbase (`browserbaseinc`) and Sourcegraph (`sourcegraph91`).
-- The other companies are mostly Ashby or Workable. Leave those two fields null and write which ATS they actually use.
-- We still need committed collector snapshots for the Greenhouse boards, not only the code.
-
-### Faisal — what is done, and what is still yours
-
-- Weekly features, EWMA, hybrid fusion, and query routing are implemented and scored.
-- The conversational interface and the ablation runs are in the repo.
-- The scored dense runs use hashing, not a sentence-transformer encoder.
-- The demo answer path uses the graph Mehmet loaded.
-- Still open: one semantic-encoder run, and one answer bundle that uses `Neo4jBackend`.
-- Do not describe the hashing run as a semantic-model result.
-
-## Demo commands
-
-Use two terminals. Every `python -m` command runs from the repository root.
-If the prompt ends in `real-graph-integration`, Python will say `No module named evaluation`.
-
-### Terminal A — setup
+Terminal A, repository root:
 
 ```bash
 cd /Users/suedasen/Desktop/trendscout-ai
 source .venv/bin/activate
-```
-
-What you need: the prompt shows the repo name, and Docker Desktop is running.
-
-### Stage 1 — frozen five-company graph
-
-```bash
 python -m evaluation.real_graph_integration check
-```
-
-What you need: `"status": "ok"`.
-
-Say: "This rebuilds the five-company graph from the frozen records and matches the committed file."
-
-### Stage 2 — start Neo4j
-
-```bash
 docker compose up -d neo4j
-docker compose ps neo4j
 ```
 
-What you need: status `Up` or `running`.
-
-Say: "Neo4j is local. The password is not stored in the repository."
-
-### Stage 3 — load the five-company graph
+Empty Neo4j, then load. Do this even if Neo4j is already up.
 
 ```bash
-python -m graph.neo4j \
-  --graph-payload evaluation/mixed/real-graph-integration/graph.json
+python - << 'PY'
+from neo4j import GraphDatabase
+driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "trendscout-dev"))
+with driver.session() as session:
+    session.run("MATCH (n) DETACH DELETE n")
+driver.close()
+PY
+python -m graph.neo4j --graph-payload evaluation/mixed/real-graph-integration/graph.json
+python -m evaluation.real_graph_demo --live --out evaluation/mixed/real-graph-integration/demo-results.json
 ```
 
-What you need:
+Required strings: `payload_verified: true`, `payload_node_matches: 170`, `payload_edge_matches: 466`, `live_matches_offline: true`. The label block must show `Claim: 45` and `Startup: 5`. A `Claim` count of 294 means the 18-company graph is still in the database.
 
-```text
-"payload_node_matches": 170
-"payload_edge_matches": 466
-"payload_verified": true
-```
-
-Say: "The payload match is the acceptance check. A larger database total only means older data is still present."
-
-### Stage 4 — offline file matches live Neo4j
-
-```bash
-python -m evaluation.real_graph_demo \
-  --live \
-  --out evaluation/mixed/real-graph-integration/demo-results.json
-```
-
-What you need:
-
-```text
-"status": "offline_and_live_demo_complete"
-"live_matches_offline": true
-```
-
-Say: "The summary from the file and the summary read back from Neo4j are the same."
-
-### Stage 5 — visual page
-
-Terminal B only:
+Terminal B, leave it running:
 
 ```bash
 cd /Users/suedasen/Desktop/trendscout-ai/evaluation/mixed/real-graph-integration
 python -m http.server 8770 --bind 127.0.0.1
 ```
 
-Leave Terminal B running. Open:
+Open http://127.0.0.1:8770/demo.html. Do not open the file from Finder.
 
-```text
-http://127.0.0.1:8770/demo.html
-```
+While the page is up, say: these charts describe the frozen snapshot. They are not a ranking. A listing is not a hire. An announcement date is not a funding-event date.
 
-What you need: the page shows the two coverage charts.
-If the charts are empty, the file was opened from Finder. Use the `http://127.0.0.1:8770` address.
-
-Say: "These charts describe this snapshot. They are not a company ranking. A listing is not a hire. An announcement date is not automatically a funding-event date."
-
-Take the screenshot for the UI slide from this page.
-
-### Stage 6 — eighteen-company graph, only after the page is visible
-
-Back in Terminal A, at the repo root:
+Only if the page has already been shown, and only from the repository root:
 
 ```bash
 cd /Users/suedasen/Desktop/trendscout-ai
-python -m graph.neo4j \
-  --graph-payload evaluation/cohort-real-graph-integration/graph.json
-```
-
-What you need: `"payload_verified": true`, 866 nodes, 2,308 edges.
-
-```bash
+python - << 'PY'
+from neo4j import GraphDatabase
+driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", "trendscout-dev"))
+with driver.session() as session:
+    session.run("MATCH (n) DETACH DELETE n")
+driver.close()
+PY
+python -m graph.neo4j --graph-payload evaluation/cohort-real-graph-integration/graph.json
 python -m evaluation.real_graph_demo \
   --graph "$PWD/evaluation/cohort-real-graph-integration/graph.json" \
   --live \
   --out "$PWD/evaluation/cohort-real-graph-integration/demo-results.json"
 ```
 
-What you need: `"live_matches_offline": true`.
+Required: `payload_verified: true`, 866 and 2308, `live_matches_offline: true`, `Startup: 18`, `JobPosting: 147`.
 
-Say: "All 18 companies are in this graph. Nine have observed job listings here. The other nine have GitHub history only."
-
-This load replaces the five-company graph in Neo4j. Do it after the audience has seen the page.
-
-### Stage 7 — optional retrieval
-
-Still at the repo root:
+Optional last command, still at the repository root. Skip it if the clock is past 11 minutes.
 
 ```bash
-python -m interface --demo --seed-questions --mode hybrid
+python -m interface --demo --question \
+  "Which agent-infrastructure startups show both rising GitHub activity and new MLOps hiring during the last eight weeks?" \
+  --mode hybrid
 ```
 
-What you need: answer lines, and no `No module named interface` error.
+Say: this replays the committed fixture. It does not query the Neo4j database on screen. The hashing encoder in this command is lexical. The separate sentence-transformer run is one saved answer, not this comparison.
 
-Say: "This scored path uses hashing plus the graph. It is not a semantic-embedding comparison."
+## If a command fails
 
-## If something fails
+| What you see | What you do |
+|---|---|
+| `No module named evaluation` or `No module named interface` | `cd /Users/suedasen/Desktop/trendscout-ai` and run it again |
+| `live_matches_offline` is false, or `Claim` is 294 during the five-company load | Run the `DETACH DELETE` block, then load that graph again |
+| Docker is down | Show the page. Say the live match was rehearsed this morning. |
+| Blank charts | Use http://127.0.0.1:8770/demo.html while Terminal B is still serving |
 
-| What you see | What it means | What you do |
-|---|---|---|
-| `No module named evaluation` or `No module named interface` | Terminal A is inside `real-graph-integration` | `cd /Users/suedasen/Desktop/trendscout-ai` and run the command again |
-| `live_matches_offline` is false | Neo4j does not match the file | Rerun Stage 3, then Stage 4 |
-| Docker is down | Neo4j cannot start | Skip Stages 2–4. Open the page and say the live match was recorded on 21 November |
-| Blank charts | The HTML file was opened directly | Use `http://127.0.0.1:8770/demo.html` while Terminal B is still serving |
-
-## What we will not say
+## Sentences we will not say
 
 - Weekly hiring for CrewAI, Replicate, or Weights & Biases.
-- A job listing is a hire.
-- Temporal answer accuracy on the original 28 questions has been measured.
-- Dense retrieval used a semantic encoder.
+- A listing is a hire.
+- Temporal accuracy on the original 28 questions has been measured.
+- The scored dense column used a sentence transformer.
 - Greenhouse or Lever is mapped for all 18 companies.
+- The fixture answer is a finding about the real cohort.
+- Automatic unsupported-claim rate 0.0 proves the answers are correct.

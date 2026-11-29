@@ -44,6 +44,12 @@ answer = agent.answer(question, requires=["github", "jobs"])
 | `cli.py` | `python -m interface`, including every evaluation condition |
 | `app.py` | Streamlit chat with citations, badges, and the graph path |
 
+The Streamlit view also loads the frozen
+[`competitive-positioning`](../evaluation/competitive-positioning/README.md)
+artifact. Selecting a company reveals its two PCA coordinates, observed-feature
+coverage, and the feature-level contributions and evidence paths behind its
+position.
+
 ## Evaluation conditions
 
 | Flag | Condition |

@@ -1,0 +1,19 @@
+company_id,company_name,category,pc1,pc2,quadrant,feature_coverage
+arize,Arize,developer_tools,-0.517429,1.736137,low_pc1__high_pc2,0.7
+browserbase,Browserbase,agent_infrastructure,0.932254,0.679002,high_pc1__high_pc2,0.7
+chroma,Chroma,developer_tools,-1.205422,-2.632329,low_pc1__low_pc2,0.7
+composio,Composio,agent_infrastructure,0.729325,1.388671,high_pc1__high_pc2,0.7
+continue,Continue,developer_tools,0.501444,-0.592614,high_pc1__low_pc2,0.7
+crewai,CrewAI,agent_infrastructure,-0.010529,1.559975,low_pc1__high_pc2,0.4
+deepset,deepset,agent_infrastructure,1.601707,0.416139,high_pc1__high_pc2,0.7
+e2b,E2B,agent_infrastructure,-0.524989,1.402102,low_pc1__high_pc2,1.0
+langchain,LangChain,agent_infrastructure,-1.638152,2.023104,low_pc1__high_pc2,0.7
+langfuse,Langfuse,agent_infrastructure,-0.32372,0.811205,low_pc1__high_pc2,0.7
+letta,Letta,agent_infrastructure,-0.942933,-2.65653,low_pc1__low_pc2,0.7
+llamaindex,LlamaIndex,agent_infrastructure,-3.51511,-1.516322,low_pc1__low_pc2,1.0
+modal,Modal,developer_tools,-0.570347,0.451074,low_pc1__high_pc2,0.7
+pinecone,Pinecone,developer_tools,2.98974,-1.051375,high_pc1__low_pc2,1.0
+replicate,Replicate,developer_tools,2.107189,-0.842959,high_pc1__low_pc2,0.7
+sourcegraph,Sourcegraph,developer_tools,2.562144,-0.876276,high_pc1__low_pc2,0.6
+wandb,Weights & Biases,developer_tools,-0.802261,-1.374019,low_pc1__low_pc2,0.4
+weaviate,Weaviate,developer_tools,-1.37291,1.075014,low_pc1__high_pc2,1.0

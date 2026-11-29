@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<rect width="1500" height="900" fill="#fbf8f2"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#202124}.title{font-size:28px;font-weight:700}.sub{font-size:14px;fill:#62666d}.axis{font-size:15px;font-weight:700}.label{font-size:12px;font-weight:700}.small{font-size:11px;fill:#62666d}</style>
+<text x="70" y="48" class="title">TrendScout AI competitive positioning</text>
+<text x="70" y="75" class="sub">Axes discovered by PCA from evidence-grounded SWOT features. Point size and opacity indicate feature coverage.</text>
+<rect x="320" y="100" width="440.0" height="330.0" fill="#f6edf0"/>
+<rect x="760.0" y="100" width="440.0" height="330.0" fill="#fff6d9"/>
+<rect x="320" y="430.0" width="440.0" height="330.0" fill="#eef4f7"/>
+<rect x="760.0" y="430.0" width="440.0" height="330.0" fill="#f3f5ee"/>
+<rect x="320" y="100" width="880" height="660" fill="none" stroke="#9b9b9b" stroke-width="1"/>
+<line x1="760.00" y1="100" x2="760.00" y2="760" stroke="#8c1d40" stroke-width="1.5"/>
+<line x1="320" y1="430.00" x2="1200" y2="430.00" stroke="#8c1d40" stroke-width="1.5"/>
+<text x="760.0" y="825" text-anchor="middle" class="axis">PC1: public voice + hiring contraction ↔ documentary depth + hiring growth (25.0% variance)</text>
+<text x="35" y="430.0" text-anchor="middle" class="axis" transform="rotate(-90 35 430.0)">PC2: repository decline + repository volatility ↔ repository activity + repository growth (20.7% variance)</text>
+<line x1="703.68" y1="242.46" x2="295" y2="242.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="703.68" cy="242.46" r="10.90" fill="#d69d00" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Arize: PC1 -0.52, PC2 1.74, coverage 70%</title></circle>
+<text x="90" y="246.12" text-anchor="start" class="label">Arize</text>
+<line x1="861.47" y1="356.65" x2="1200" y2="356.65" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="861.47" cy="356.65" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Browserbase: PC1 0.93, PC2 0.68, coverage 70%</title></circle>
+<text x="1210" y="360.65" text-anchor="start" class="label">Browserbase</text>
+<line x1="628.79" y1="714.34" x2="295" y2="714.00" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="628.79" cy="714.34" r="10.90" fill="#d69d00" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Chroma: PC1 -1.21, PC2 -2.63, coverage 70%</title></circle>
+<text x="90" y="718.00" text-anchor="start" class="label">Chroma</text>
+<line x1="839.38" y1="280.00" x2="1200" y2="280.00" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="839.38" cy="280.00" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Composio: PC1 0.73, PC2 1.39, coverage 70%</title></circle>
+<text x="1210" y="284.00" text-anchor="start" class="label">Composio</text>
+<line x1="814.58" y1="494.01" x2="1200" y2="494.01" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="814.58" cy="494.01" r="10.90" fill="#d69d00" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Continue: PC1 0.50, PC2 -0.59, coverage 70%</title></circle>
+<text x="1210" y="498.01" text-anchor="start" class="label">Continue</text>
+<line x1="758.85" y1="261.49" x2="295" y2="270.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="758.85" cy="261.49" r="8.80" fill="#8c1d40" fill-opacity="0.67" stroke="#ffffff" stroke-width="2"><title>CrewAI: PC1 -0.01, PC2 1.56, coverage 40%</title></circle>
+<text x="90" y="274.12" text-anchor="start" class="label">CrewAI</text>
+<line x1="934.34" y1="385.05" x2="1200" y2="385.05" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="934.34" cy="385.05" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>deepset: PC1 1.60, PC2 0.42, coverage 70%</title></circle>
+<text x="1210" y="389.05" text-anchor="start" class="label">deepset</text>
+<line x1="702.86" y1="278.55" x2="295" y2="298.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="702.86" cy="278.55" r="13.00" fill="#8c1d40" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>E2B: PC1 -0.52, PC2 1.40, coverage 100%</title></circle>
+<text x="90" y="302.12" text-anchor="start" class="label">E2B</text>
+<line x1="581.69" y1="211.47" x2="295" y2="211.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="581.69" cy="211.47" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>LangChain: PC1 -1.64, PC2 2.02, coverage 70%</title></circle>
+<text x="90" y="215.12" text-anchor="start" class="label">LangChain</text>
+<line x1="724.76" y1="342.37" x2="295" y2="354.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="724.76" cy="342.37" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Langfuse: PC1 -0.32, PC2 0.81, coverage 70%</title></circle>
+<text x="90" y="358.12" text-anchor="start" class="label">Langfuse</text>
+<line x1="657.36" y1="716.96" x2="295" y2="742.00" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="657.36" cy="716.96" r="10.90" fill="#8c1d40" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Letta: PC1 -0.94, PC2 -2.66, coverage 70%</title></circle>
+<text x="90" y="746.00" text-anchor="start" class="label">Letta</text>
+<line x1="377.39" y1="593.79" x2="295" y2="606.08" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="377.39" cy="593.79" r="13.00" fill="#8c1d40" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>LlamaIndex: PC1 -3.52, PC2 -1.52, coverage 100%</title></circle>
+<text x="90" y="610.08" text-anchor="start" class="label">LlamaIndex</text>
+<line x1="697.92" y1="381.28" x2="295" y2="382.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="697.92" cy="381.28" r="10.90" fill="#d69d00" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Modal: PC1 -0.57, PC2 0.45, coverage 70%</title></circle>
+<text x="90" y="386.12" text-anchor="start" class="label">Modal</text>
+<line x1="1085.42" y1="543.57" x2="1200" y2="578.01" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="1085.42" cy="543.57" r="13.00" fill="#d69d00" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>Pinecone: PC1 2.99, PC2 -1.05, coverage 100%</title></circle>
+<text x="1210" y="582.01" text-anchor="start" class="label">Pinecone</text>
+<line x1="989.36" y1="521.06" x2="1200" y2="522.01" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="989.36" cy="521.06" r="10.90" fill="#d69d00" fill-opacity="0.83" stroke="#ffffff" stroke-width="2"><title>Replicate: PC1 2.11, PC2 -0.84, coverage 70%</title></circle>
+<text x="1210" y="526.01" text-anchor="start" class="label">Replicate</text>
+<line x1="1038.88" y1="524.65" x2="1200" y2="550.01" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="1038.88" cy="524.65" r="10.20" fill="#d69d00" fill-opacity="0.78" stroke="#ffffff" stroke-width="2"><title>Sourcegraph: PC1 2.56, PC2 -0.88, coverage 60%</title></circle>
+<text x="1210" y="554.01" text-anchor="start" class="label">Sourcegraph</text>
+<line x1="672.68" y1="578.42" x2="295" y2="578.08" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="672.68" cy="578.42" r="8.80" fill="#d69d00" fill-opacity="0.67" stroke="#ffffff" stroke-width="2"><title>Weights &amp; Biases: PC1 -0.80, PC2 -1.37, coverage 40%</title></circle>
+<text x="90" y="582.08" text-anchor="start" class="label">Weights &amp; Biases</text>
+<line x1="610.56" y1="313.88" x2="295" y2="326.12" stroke="#b7b0a8" stroke-width="0.8"/>
+<circle cx="610.56" cy="313.88" r="13.00" fill="#d69d00" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>Weaviate: PC1 -1.37, PC2 1.08, coverage 100%</title></circle>
+<text x="90" y="330.12" text-anchor="start" class="label">Weaviate</text>
+<circle cx="620" cy="865" r="7" fill="#8c1d40"/><text x="635" y="869" class="small">Agent infrastructure</text>
+<circle cx="785" cy="865" r="7" fill="#d69d00"/><text x="800" y="869" class="small">Developer tools</text>
+<text x="1210" y="869" text-anchor="end" class="small">Zero lines are cohort-centered PCA scores, not pass/fail thresholds.</text>
+</svg>

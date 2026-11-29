@@ -38,6 +38,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEMO_SNAPSHOT = ROOT / "tests" / "fixtures" / "faisal" / "snapshot_records.jsonl"
 COHORT = ROOT / "data" / "registry" / "cohort.json"
 SEED_QUESTIONS = ROOT / "evaluation" / "questions.seed.json"
+POSITIONING = ROOT / "evaluation" / "competitive-positioning" / "positioning.json"
+POSITIONING_SVG = ROOT / "evaluation" / "competitive-positioning" / "competitive-positioning.svg"
 
 STATE_STYLE: dict[str, tuple[str, str]] = {
     "corroborated": ("🟢", "two or more independent origins, or a document plus an operational signal"),
@@ -85,6 +87,51 @@ def load_agent(
 def badge(state: str) -> str:
     icon, _ = STATE_STYLE.get(state, ("⚪", ""))
     return f"{icon} {state}"
+
+
+@st.cache_data(show_spinner=False)
+def load_positioning() -> dict[str, Any] | None:
+    if not POSITIONING.exists():
+        return None
+    return json.loads(POSITIONING.read_text(encoding="utf-8"))
+
+
+def render_positioning() -> None:
+    result = load_positioning()
+    if not result or not POSITIONING_SVG.exists():
+        return
+    with st.expander("Evidence-grounded competitive positioning", expanded=False):
+        st.caption(
+            "The two axes are discovered from structured SWOT features with PCA; they are "
+            "not preset strategic or execution scores. The matrix is descriptive, not a rating."
+        )
+        st.image(str(POSITIONING_SVG), use_container_width=True)
+        companies = sorted(result["companies"], key=lambda item: item["company_name"])
+        selected_name = st.selectbox(
+            "Explain a company position",
+            [item["company_name"] for item in companies],
+            key="positioning_company",
+        )
+        selected = next(item for item in companies if item["company_name"] == selected_name)
+        cols = st.columns(3)
+        cols[0].metric("PC1", f"{selected['pc1']:+.2f}")
+        cols[1].metric("PC2", f"{selected['pc2']:+.2f}")
+        cols[2].metric("Observed feature coverage", f"{selected['feature_coverage']:.0%}")
+        for axis in ("pc1", "pc2"):
+            label = result["axes"][0 if axis == "pc1" else 1]["label"]
+            st.markdown(f"**Largest contributions to {axis.upper()} — {label}**")
+            for contribution in selected["top_contributions"][axis]:
+                direction = "positive" if contribution["contribution"] >= 0 else "negative"
+                statement = contribution.get("statement") or "Cohort mean was imputed; no public observation."
+                st.markdown(
+                    f"- `{direction} {abs(contribution['contribution']):.2f}` "
+                    f"**{contribution['feature_name']}** — {statement}"
+                )
+                for evidence in contribution.get("evidence", []):
+                    urls = evidence.get("source_urls", [])
+                    suffix = f" · {urls[0]}" if urls else ""
+                    st.caption(f"Evidence: `{evidence['path']}`{suffix}")
+        st.caption(" · ".join(result["limitations"]))
 
 
 def render_answer(answer: Answer) -> None:
@@ -258,6 +305,8 @@ def main() -> None:
         ["—"] + [item["question"] for item in seed],
     )
     needs_by_question = {item["question"]: item.get("needs", []) for item in seed}
+
+    render_positioning()
 
     if "history" not in st.session_state:
         st.session_state.history = []

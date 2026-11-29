@@ -1,5 +1,6 @@
 feedparser>=6.0.11
 jsonschema[format]>=4.18.0
+numpy>=1.26.0
 requests>=2.31.0
 rdflib>=7.0.0
 pyshacl>=0.26.0

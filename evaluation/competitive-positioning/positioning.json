@@ -1,0 +1,3187 @@
+{
+  "axes": [
+    {
+      "axis": "PC1",
+      "explained_variance_ratio": 0.25025,
+      "label": "public voice + hiring contraction \u2194 documentary depth + hiring growth",
+      "loadings": {
+        "documentary_evidence_depth": 0.421128,
+        "hiring_contraction": -0.388634,
+        "hiring_growth": 0.376199,
+        "hiring_scale": 0.210454,
+        "public_voice_attention": -0.527995,
+        "repository_decline": -0.292999,
+        "repository_growth": -0.026886,
+        "repository_scale": -0.045479,
+        "repository_volatility": -0.253821,
+        "source_diversity": -0.232282
+      }
+    },
+    {
+      "axis": "PC2",
+      "explained_variance_ratio": 0.206638,
+      "label": "repository decline + repository volatility \u2194 repository activity + repository growth",
+      "loadings": {
+        "documentary_evidence_depth": -0.158132,
+        "hiring_contraction": 0.104209,
+        "hiring_growth": 0.04012,
+        "hiring_scale": 0.315129,
+        "public_voice_attention": 0.232509,
+        "repository_decline": -0.538407,
+        "repository_growth": 0.338718,
+        "repository_scale": 0.46809,
+        "repository_volatility": -0.332972,
+        "source_diversity": 0.273071
+      }
+    }
+  ],
+  "companies": [
+    {
+      "category": "developer_tools",
+      "company_id": "arize",
+      "company_name": "Arize",
+      "feature_coverage": 0.7,
+      "pc1": -0.517429,
+      "pc2": 1.736137,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.729469,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-08T09:10:32Z to 2026-11-21T10:18:12.342211+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.5,
+            "standardized_value": 1.877008,
+            "statement": "Comparable public career population changed from 41 to 20.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.326007,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-08T09:10:32Z to 2026-11-21T10:18:12.342211+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 3.04452244,
+            "standardized_value": 1.549068,
+            "statement": "Latest comparable public career population: 20 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-08T09:10:32Z to 2026-11-21T10:18:12.342211+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 41 to 20.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.488156,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-08T09:10:32Z to 2026-11-21T10:18:12.342211+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 3.04452244,
+            "standardized_value": 1.549068,
+            "statement": "Latest comparable public career population: 20 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.373113,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "a67086e7-048d-5727-a8cf-fc617d06eac7",
+                  "7f597a21-3c36-552f-a5a2-4af4f1e84213",
+                  "b763fb47-22ea-5174-a392-c941a817b860",
+                  "b386af90-8ea1-56f9-96d6-93df1c15b60f",
+                  "41da0296-de5b-572b-a9e5-9718db14a6c2",
+                  "bfda9d71-3001-5b52-bfe1-946799f8170f",
+                  "40d5bc6e-aa59-5426-8776-4dfb7d5647e7",
+                  "77a9961d-98bc-5536-bd31-89e0a4be7528"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 5.09528277,
+            "standardized_value": 0.797096,
+            "statement": "Mean observed weekly default-branch commits: 162.25.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "a67086e7-048d-5727-a8cf-fc617d06eac7",
+                  "7f597a21-3c36-552f-a5a2-4af4f1e84213",
+                  "b763fb47-22ea-5174-a392-c941a817b860",
+                  "b386af90-8ea1-56f9-96d6-93df1c15b60f",
+                  "41da0296-de5b-572b-a9e5-9718db14a6c2",
+                  "bfda9d71-3001-5b52-bfe1-946799f8170f",
+                  "40d5bc6e-aa59-5426-8776-4dfb7d5647e7",
+                  "77a9961d-98bc-5536-bd31-89e0a4be7528"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +0.512.",
+            "swot_category": "threat"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "browserbase",
+      "company_name": "Browserbase",
+      "feature_coverage": 0.7,
+      "pc1": 0.932254,
+      "pc2": 0.679002,
+      "quadrant": "high_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.282961,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-11-12T19:11:37Z to 2026-11-21T08:03:09.609573+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.728092,
+            "statement": "Comparable public career population changed from 15 to 16.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.252716,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-11-12T19:11:37Z to 2026-11-21T08:03:09.609573+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 2.83321334,
+            "standardized_value": 1.200815,
+            "statement": "Latest comparable public career population: 16 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.165177,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "78297d1d-9f5b-5b35-9aa1-c0c182c35493",
+                  "db0ccd05-861b-5c91-a57d-b81d2f53d699",
+                  "caccdea0-d9ba-5643-a41e-40ecfe957068",
+                  "e6827643-bfe5-59df-a974-43366ff437e5",
+                  "ab69a0ae-e9fc-5d1b-aa9b-9062fe3e8330",
+                  "08cd5b37-6d8f-5bff-a190-ce2448ec2090",
+                  "e4f4dd23-b613-528f-82a2-9cb27ad310c3",
+                  "dfbdebea-3782-5a86-926d-4c62f2165840"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.02197802,
+            "standardized_value": -0.563746,
+            "statement": "First-half to second-half relative commit change: -0.022.",
+            "swot_category": "threat"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.378411,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-11-12T19:11:37Z to 2026-11-21T08:03:09.609573+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 2.83321334,
+            "standardized_value": 1.200815,
+            "statement": "Latest comparable public career population: 16 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.303525,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "78297d1d-9f5b-5b35-9aa1-c0c182c35493",
+                  "db0ccd05-861b-5c91-a57d-b81d2f53d699",
+                  "caccdea0-d9ba-5643-a41e-40ecfe957068",
+                  "e6827643-bfe5-59df-a974-43366ff437e5",
+                  "ab69a0ae-e9fc-5d1b-aa9b-9062fe3e8330",
+                  "08cd5b37-6d8f-5bff-a190-ce2448ec2090",
+                  "e4f4dd23-b613-528f-82a2-9cb27ad310c3",
+                  "dfbdebea-3782-5a86-926d-4c62f2165840"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.02197802,
+            "standardized_value": -0.563746,
+            "statement": "First-half to second-half relative commit change: -0.022.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.184869,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "78297d1d-9f5b-5b35-9aa1-c0c182c35493",
+                  "db0ccd05-861b-5c91-a57d-b81d2f53d699",
+                  "caccdea0-d9ba-5643-a41e-40ecfe957068",
+                  "e6827643-bfe5-59df-a974-43366ff437e5",
+                  "ab69a0ae-e9fc-5d1b-aa9b-9062fe3e8330",
+                  "08cd5b37-6d8f-5bff-a190-ce2448ec2090",
+                  "e4f4dd23-b613-528f-82a2-9cb27ad310c3",
+                  "dfbdebea-3782-5a86-926d-4c62f2165840"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.30388432,
+            "standardized_value": -0.555209,
+            "statement": "Weekly commit coefficient of variation: 0.304.",
+            "swot_category": "weakness"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "chroma",
+      "company_name": "Chroma",
+      "feature_coverage": 0.7,
+      "pc1": -1.205422,
+      "pc2": -2.632329,
+      "quadrant": "low_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.749175,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "c66b9128-9253-51fb-a8e0-4c679bb25f48",
+                  "bc72e72d-dbe4-5f95-8a12-a27020c0acb8",
+                  "21aaa7b2-c1dd-58f3-bd14-fd1121094b19",
+                  "48863097-1b2c-5c67-8f27-06415f15cc37",
+                  "61d18076-408e-54ff-aaa2-bbd074085b27",
+                  "efe1b948-f3c6-502a-aac5-78f7ce962903",
+                  "30b503da-91d3-58f2-9ced-0251940fbb2a",
+                  "e3710bde-611c-509b-824c-492cfbe7918a"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.82857143,
+            "standardized_value": 2.556916,
+            "statement": "First-half to second-half relative commit change: -0.829.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.438482,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "c66b9128-9253-51fb-a8e0-4c679bb25f48",
+                  "bc72e72d-dbe4-5f95-8a12-a27020c0acb8",
+                  "21aaa7b2-c1dd-58f3-bd14-fd1121094b19",
+                  "48863097-1b2c-5c67-8f27-06415f15cc37",
+                  "61d18076-408e-54ff-aaa2-bbd074085b27",
+                  "efe1b948-f3c6-502a-aac5-78f7ce962903",
+                  "30b503da-91d3-58f2-9ced-0251940fbb2a",
+                  "e3710bde-611c-509b-824c-492cfbe7918a"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.84455072,
+            "standardized_value": 1.727528,
+            "statement": "Weekly commit coefficient of variation: 0.845.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_career_list from 2026-10-03T18:29:39Z to 2026-11-21T11:39:26Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 6 to 6.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -1.376661,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "c66b9128-9253-51fb-a8e0-4c679bb25f48",
+                  "bc72e72d-dbe4-5f95-8a12-a27020c0acb8",
+                  "21aaa7b2-c1dd-58f3-bd14-fd1121094b19",
+                  "48863097-1b2c-5c67-8f27-06415f15cc37",
+                  "61d18076-408e-54ff-aaa2-bbd074085b27",
+                  "efe1b948-f3c6-502a-aac5-78f7ce962903",
+                  "30b503da-91d3-58f2-9ced-0251940fbb2a",
+                  "e3710bde-611c-509b-824c-492cfbe7918a"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.82857143,
+            "standardized_value": 2.556916,
+            "statement": "First-half to second-half relative commit change: -0.829.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.575219,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "c66b9128-9253-51fb-a8e0-4c679bb25f48",
+                  "bc72e72d-dbe4-5f95-8a12-a27020c0acb8",
+                  "21aaa7b2-c1dd-58f3-bd14-fd1121094b19",
+                  "48863097-1b2c-5c67-8f27-06415f15cc37",
+                  "61d18076-408e-54ff-aaa2-bbd074085b27",
+                  "efe1b948-f3c6-502a-aac5-78f7ce962903",
+                  "30b503da-91d3-58f2-9ced-0251940fbb2a",
+                  "e3710bde-611c-509b-824c-492cfbe7918a"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.84455072,
+            "standardized_value": 1.727528,
+            "statement": "Weekly commit coefficient of variation: 0.845.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.320189,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "c66b9128-9253-51fb-a8e0-4c679bb25f48",
+                  "bc72e72d-dbe4-5f95-8a12-a27020c0acb8",
+                  "21aaa7b2-c1dd-58f3-bd14-fd1121094b19",
+                  "48863097-1b2c-5c67-8f27-06415f15cc37",
+                  "61d18076-408e-54ff-aaa2-bbd074085b27",
+                  "efe1b948-f3c6-502a-aac5-78f7ce962903",
+                  "30b503da-91d3-58f2-9ced-0251940fbb2a",
+                  "e3710bde-611c-509b-824c-492cfbe7918a"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 2.32727771,
+            "standardized_value": -0.684033,
+            "statement": "Mean observed weekly default-branch commits: 9.25.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "composio",
+      "company_name": "Composio",
+      "feature_coverage": 0.7,
+      "pc1": 0.729325,
+      "pc2": 1.388671,
+      "quadrant": "high_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.46109,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-10-13T16:05:41Z to 2026-11-21T08:03:09.610906+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 3.4339872,
+            "standardized_value": 2.190935,
+            "statement": "Latest comparable public career population: 30 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-10-13T16:05:41Z to 2026-11-21T08:03:09.610906+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 30 to 30.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.282961,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-10-13T16:05:41Z to 2026-11-21T08:03:09.610906+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": -0.0,
+            "standardized_value": -0.728092,
+            "statement": "Comparable public career population changed from 30 to 30.",
+            "swot_category": "threat"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.690427,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-10-13T16:05:41Z to 2026-11-21T08:03:09.610906+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 3.4339872,
+            "standardized_value": 2.190935,
+            "statement": "Latest comparable public career population: 30 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.434692,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1571b248-bb76-5ace-8851-c57eb92af847",
+                  "334ac15f-fe7b-580b-bc92-17fa8ac54a27",
+                  "c25cee84-2cec-5c52-b29a-24f254050632",
+                  "6c17bf65-8b1a-5408-91e9-2b2ee587ed8f",
+                  "41a7fea5-3d34-50d1-b7b4-f84e129ed3f4",
+                  "fabf324f-8dca-58bb-8d1c-9424f8a5a550",
+                  "aedb2d2d-4d0e-5ca9-a3a9-84ba3c568ade",
+                  "1275243e-3408-53a9-9dc9-b67eb4ace2b2"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 5.34113736,
+            "standardized_value": 0.92865,
+            "statement": "Mean observed weekly default-branch commits: 207.75.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1571b248-bb76-5ace-8851-c57eb92af847",
+                  "334ac15f-fe7b-580b-bc92-17fa8ac54a27",
+                  "c25cee84-2cec-5c52-b29a-24f254050632",
+                  "6c17bf65-8b1a-5408-91e9-2b2ee587ed8f",
+                  "41a7fea5-3d34-50d1-b7b4-f84e129ed3f4",
+                  "fabf324f-8dca-58bb-8d1c-9424f8a5a550",
+                  "aedb2d2d-4d0e-5ca9-a3a9-84ba3c568ade",
+                  "1275243e-3408-53a9-9dc9-b67eb4ace2b2"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +0.042.",
+            "swot_category": "threat"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "continue",
+      "company_name": "Continue",
+      "feature_coverage": 0.7,
+      "pc1": 0.501444,
+      "pc2": -0.592614,
+      "quadrant": "high_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.466582,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8878afbe-d0ba-5134-9694-c3a1345ee4b5",
+                  "054fb657-f746-5a46-8104-c4c29aafdc02",
+                  "7d56e7a4-b9a0-52d1-8fbd-c6071d577e4b",
+                  "f8965e91-d2be-56bd-a757-74347ea86934",
+                  "68f1dc9b-2b9e-571b-9a06-cca5730fb9a3",
+                  "65110325-d388-5b80-a176-9b80fd8491ef",
+                  "e33d7d6e-785a-5862-9de4-e11b2ee8a0b9",
+                  "0e8c3be7-7236-5228-97a3-04e7aed83c93"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.838234,
+            "statement": "Weekly commit coefficient of variation: 0.000.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-02-13T01:29:47Z to 2026-05-16T01:26:07Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 3 to 3.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.282961,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-02-13T01:29:47Z to 2026-05-16T01:26:07Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": -0.0,
+            "standardized_value": -0.728092,
+            "statement": "Comparable public career population changed from 3 to 3.",
+            "swot_category": "threat"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.903102,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8878afbe-d0ba-5134-9694-c3a1345ee4b5",
+                  "054fb657-f746-5a46-8104-c4c29aafdc02",
+                  "7d56e7a4-b9a0-52d1-8fbd-c6071d577e4b",
+                  "f8965e91-d2be-56bd-a757-74347ea86934",
+                  "68f1dc9b-2b9e-571b-9a06-cca5730fb9a3",
+                  "65110325-d388-5b80-a176-9b80fd8491ef",
+                  "e33d7d6e-785a-5862-9de4-e11b2ee8a0b9",
+                  "0e8c3be7-7236-5228-97a3-04e7aed83c93"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.929334,
+            "statement": "Mean observed weekly default-branch commits: 0.00.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.612081,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8878afbe-d0ba-5134-9694-c3a1345ee4b5",
+                  "054fb657-f746-5a46-8104-c4c29aafdc02",
+                  "7d56e7a4-b9a0-52d1-8fbd-c6071d577e4b",
+                  "f8965e91-d2be-56bd-a757-74347ea86934",
+                  "68f1dc9b-2b9e-571b-9a06-cca5730fb9a3",
+                  "65110325-d388-5b80-a176-9b80fd8491ef",
+                  "e33d7d6e-785a-5862-9de4-e11b2ee8a0b9",
+                  "0e8c3be7-7236-5228-97a3-04e7aed83c93"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.838234,
+            "statement": "Weekly commit coefficient of variation: 0.000.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.373054,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-02-13T01:29:47Z to 2026-05-16T01:26:07Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 1.38629436,
+            "standardized_value": -1.183815,
+            "statement": "Latest comparable public career population: 3 listings.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "crewai",
+      "company_name": "CrewAI",
+      "feature_coverage": 0.4,
+      "pc1": -0.010529,
+      "pc2": 1.559975,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.190092,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +1.424.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.091596,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.52085748,
+            "standardized_value": 0.360869,
+            "statement": "Weekly commit coefficient of variation: 0.521.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.090514,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 1.42391304,
+            "standardized_value": 3.366548,
+            "statement": "First-half to second-half relative commit change: +1.424.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 1.140309,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 1.42391304,
+            "standardized_value": 3.366548,
+            "statement": "First-half to second-half relative commit change: +1.424.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +1.424.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.190519,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1591dac0-291d-5d48-aaef-1e3c91026f0c",
+                  "a626478e-cf2a-5067-9b9b-972dc5e28960",
+                  "ae6caf46-50d6-5c10-af7d-2dc94c3e1be1",
+                  "d73889b4-efa2-5be4-8dbe-81b2d61fa420",
+                  "f3b13310-8958-5220-8e75-21518ee410bb",
+                  "2463005a-34b7-54df-b54e-10f1c903354f",
+                  "80da3961-90c2-5c24-9f09-496c77d41929",
+                  "82040a95-5e36-5edf-80c0-2f22ed9b9769"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 4.36627828,
+            "standardized_value": 0.407014,
+            "statement": "Mean observed weekly default-branch commits: 77.75.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "deepset",
+      "company_name": "deepset",
+      "feature_coverage": 0.7,
+      "pc1": 1.601707,
+      "pc2": 0.416139,
+      "quadrant": "high_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 1.198286,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-07-22T01:38:43Z to 2026-11-21T08:03:10.527557+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.25,
+            "standardized_value": 3.185243,
+            "statement": "Comparable public career population changed from 3 to 4.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.282961,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-07-22T01:38:43Z to 2026-11-21T08:03:10.527557+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.728092,
+            "statement": "Comparable public career population changed from 3 to 4.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.217816,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "45302a76-6f6e-502f-94d8-29f56b90c1af",
+                  "fd0241a7-e8ab-511f-b9ee-4d6e44290ca3",
+                  "cd679c98-4892-52b5-b579-48b03abfdfa1",
+                  "941e5216-b900-5c01-a9c3-d05f3430d738",
+                  "9a269200-68b6-581d-9e54-b2756639d6a9",
+                  "1bef3c5a-7e4d-5600-ae40-0855bbd42701",
+                  "05fa89f6-b18e-56fe-94d9-3e6f1360917b",
+                  "48e5459d-dfa6-517d-a23d-5cb6c1911870"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.2321332,
+            "standardized_value": -0.858149,
+            "statement": "Weekly commit coefficient of variation: 0.232.",
+            "swot_category": "weakness"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.335077,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "45302a76-6f6e-502f-94d8-29f56b90c1af",
+                  "fd0241a7-e8ab-511f-b9ee-4d6e44290ca3",
+                  "cd679c98-4892-52b5-b579-48b03abfdfa1",
+                  "941e5216-b900-5c01-a9c3-d05f3430d738",
+                  "9a269200-68b6-581d-9e54-b2756639d6a9",
+                  "1bef3c5a-7e4d-5600-ae40-0855bbd42701",
+                  "05fa89f6-b18e-56fe-94d9-3e6f1360917b",
+                  "48e5459d-dfa6-517d-a23d-5cb6c1911870"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 4.94342654,
+            "standardized_value": 0.715839,
+            "statement": "Mean observed weekly default-branch commits: 139.25.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.28574,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "45302a76-6f6e-502f-94d8-29f56b90c1af",
+                  "fd0241a7-e8ab-511f-b9ee-4d6e44290ca3",
+                  "cd679c98-4892-52b5-b579-48b03abfdfa1",
+                  "941e5216-b900-5c01-a9c3-d05f3430d738",
+                  "9a269200-68b6-581d-9e54-b2756639d6a9",
+                  "1bef3c5a-7e4d-5600-ae40-0855bbd42701",
+                  "05fa89f6-b18e-56fe-94d9-3e6f1360917b",
+                  "48e5459d-dfa6-517d-a23d-5cb6c1911870"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.2321332,
+            "standardized_value": -0.858149,
+            "statement": "Weekly commit coefficient of variation: 0.232.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.257163,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-07-22T01:38:43Z to 2026-11-21T08:03:10.527557+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 1.60943791,
+            "standardized_value": -0.816058,
+            "statement": "Latest comparable public career population: 4 listings.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "e2b",
+      "company_name": "E2B",
+      "feature_coverage": 1.0,
+      "pc1": -0.524989,
+      "pc2": 1.402102,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.847413,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "b9e4ed0d-2066-5cc3-bf67-2c0bb51a1867",
+                  "555becc3-1509-5583-b4e6-e774ec278d33"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Jan/9/sprites-dev",
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.567096,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "b9e4ed0d-2066-5cc3-bf67-2c0bb51a1867",
+                  "555becc3-1509-5583-b4e6-e774ec278d33"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Jan/9/sprites-dev",
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": -1.346613,
+            "statement": "2 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.282961,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-11-17T06:52:51Z to 2026-11-21T08:03:09.600576+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.728092,
+            "statement": "Comparable public career population changed from 13 to 14.",
+            "swot_category": "threat"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.569345,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "f52f2384-2aa3-5ade-af8d-f56afb042633",
+                  "86f2bde7-a881-5334-a402-869272b4334b",
+                  "7457fcdf-e93f-5d73-90e7-91ee705526b7",
+                  "3daa184f-0d42-5ae1-8d33-2acb4dec200c",
+                  "57fda320-c890-5322-8ef0-4887757ec816",
+                  "d3fbea61-a194-5b87-a664-ca86f7e15a3e",
+                  "5468600d-a134-5b83-88b3-e515bb9f969c",
+                  "8ce07924-d3c1-5771-85a3-4bac8e3e9544"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 0.80392157,
+            "standardized_value": 1.680884,
+            "statement": "First-half to second-half relative commit change: +0.804.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.373169,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "b9e4ed0d-2066-5cc3-bf67-2c0bb51a1867",
+                  "555becc3-1509-5583-b4e6-e774ec278d33"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Jan/9/sprites-dev",
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "f52f2384-2aa3-5ade-af8d-f56afb042633",
+                  "86f2bde7-a881-5334-a402-869272b4334b",
+                  "7457fcdf-e93f-5d73-90e7-91ee705526b7",
+                  "3daa184f-0d42-5ae1-8d33-2acb4dec200c",
+                  "57fda320-c890-5322-8ef0-4887757ec816",
+                  "d3fbea61-a194-5b87-a664-ca86f7e15a3e",
+                  "5468600d-a134-5b83-88b3-e515bb9f969c",
+                  "8ce07924-d3c1-5771-85a3-4bac8e3e9544"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +0.804.",
+            "swot_category": "threat"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "langchain",
+      "company_name": "LangChain",
+      "feature_coverage": 0.7,
+      "pc1": -1.638152,
+      "pc2": 2.023104,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.847413,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "9ea49bcf-88e5-530f-959f-0145b55e5aba",
+                  "89e2f0f9-7dd7-5a07-922d-d684fc33ab0e",
+                  "4a3ce00b-737e-5500-a5a0-bca1c63dd0cd"
+                ],
+                "source_urls": [
+                  "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation",
+                  "https://latent.space/p/ainews-truth-in-the-time-of-artifice",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.603486,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "9ea49bcf-88e5-530f-959f-0145b55e5aba",
+                  "89e2f0f9-7dd7-5a07-922d-d684fc33ab0e",
+                  "4a3ce00b-737e-5500-a5a0-bca1c63dd0cd"
+                ],
+                "source_urls": [
+                  "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation",
+                  "https://latent.space/p/ainews-truth-in-the-time-of-artifice",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 2.0,
+            "standardized_value": 2.598076,
+            "statement": "2 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.42015,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "9ea49bcf-88e5-530f-959f-0145b55e5aba",
+                  "89e2f0f9-7dd7-5a07-922d-d684fc33ab0e",
+                  "4a3ce00b-737e-5500-a5a0-bca1c63dd0cd"
+                ],
+                "source_urls": [
+                  "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation",
+                  "https://latent.space/p/ainews-truth-in-the-time-of-artifice",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 1.38629436,
+            "standardized_value": -0.997679,
+            "statement": "3 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.70946,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "9ea49bcf-88e5-530f-959f-0145b55e5aba",
+                  "89e2f0f9-7dd7-5a07-922d-d684fc33ab0e",
+                  "4a3ce00b-737e-5500-a5a0-bca1c63dd0cd"
+                ],
+                "source_urls": [
+                  "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation",
+                  "https://latent.space/p/ainews-truth-in-the-time-of-artifice",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 2.0,
+            "standardized_value": 2.598076,
+            "statement": "2 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.373169,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "9ea49bcf-88e5-530f-959f-0145b55e5aba",
+                  "89e2f0f9-7dd7-5a07-922d-d684fc33ab0e",
+                  "4a3ce00b-737e-5500-a5a0-bca1c63dd0cd"
+                ],
+                "source_urls": [
+                  "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation",
+                  "https://latent.space/p/ainews-truth-in-the-time-of-artifice",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "1b0b26ad-97db-5001-a34d-24ddc270d344",
+                  "55654984-542c-5e52-9ce8-5678d80688e8",
+                  "a4015ce7-0535-56c8-b14f-1a40fac7019d",
+                  "ad28ea32-93ea-5f21-acec-63b36522ac08",
+                  "82e2fe08-1179-57ad-a3f5-853b4d9e287c",
+                  "4fe7a036-fb5f-5a42-b7b0-ebca165b2a23",
+                  "82d08508-5cb5-55aa-8dd0-e1f1cb617baf",
+                  "e32554b1-b6fa-5aad-a649-14ad5624d314"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +0.278.",
+            "swot_category": "threat"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "langfuse",
+      "company_name": "Langfuse",
+      "feature_coverage": 0.7,
+      "pc1": -0.32372,
+      "pc2": 0.811205,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2025-11-06T20:14:38Z to 2026-06-24T10:37:16Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 11 to 8.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.223254,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2025-11-06T20:14:38Z to 2026-06-24T10:37:16Z; listing changes do not establish hires.",
+                "path": "evaluation/remaining-history-discovery/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.25,
+            "standardized_value": 0.574458,
+            "statement": "Comparable public career population changed from 11 to 8.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.121466,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8e331615-dcc0-5ed1-8ee7-e29e0ecaa6f8",
+                  "de366123-a4a6-5251-aacc-d5ba8a22a5e3",
+                  "2160e027-2dc5-56da-9854-d85e07ee4621",
+                  "6e165beb-a7fb-510e-a84e-7402fde2b291",
+                  "f42e99ff-4906-5bb0-8c33-3896e7c421a0",
+                  "c3682e8d-7a90-50eb-b21a-6bc793882888",
+                  "91e830e7-da6b-504b-99fc-1e1e06f15e2d",
+                  "de67be64-1e7e-55a7-8567-b9ee5e68f40f"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.32204108,
+            "standardized_value": -0.47855,
+            "statement": "Weekly commit coefficient of variation: 0.322.",
+            "swot_category": "weakness"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.597422,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8e331615-dcc0-5ed1-8ee7-e29e0ecaa6f8",
+                  "de366123-a4a6-5251-aacc-d5ba8a22a5e3",
+                  "2160e027-2dc5-56da-9854-d85e07ee4621",
+                  "6e165beb-a7fb-510e-a84e-7402fde2b291",
+                  "f42e99ff-4906-5bb0-8c33-3896e7c421a0",
+                  "c3682e8d-7a90-50eb-b21a-6bc793882888",
+                  "91e830e7-da6b-504b-99fc-1e1e06f15e2d",
+                  "de67be64-1e7e-55a7-8567-b9ee5e68f40f"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 5.99083935,
+            "standardized_value": 1.276298,
+            "statement": "Mean observed weekly default-branch commits: 398.75.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.171005,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8e331615-dcc0-5ed1-8ee7-e29e0ecaa6f8",
+                  "de366123-a4a6-5251-aacc-d5ba8a22a5e3",
+                  "2160e027-2dc5-56da-9854-d85e07ee4621",
+                  "6e165beb-a7fb-510e-a84e-7402fde2b291",
+                  "f42e99ff-4906-5bb0-8c33-3896e7c421a0",
+                  "c3682e8d-7a90-50eb-b21a-6bc793882888",
+                  "91e830e7-da6b-504b-99fc-1e1e06f15e2d",
+                  "de67be64-1e7e-55a7-8567-b9ee5e68f40f"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.504859,
+            "statement": "First-half to second-half relative commit change: -0.096.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.159344,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "8e331615-dcc0-5ed1-8ee7-e29e0ecaa6f8",
+                  "de366123-a4a6-5251-aacc-d5ba8a22a5e3",
+                  "2160e027-2dc5-56da-9854-d85e07ee4621",
+                  "6e165beb-a7fb-510e-a84e-7402fde2b291",
+                  "f42e99ff-4906-5bb0-8c33-3896e7c421a0",
+                  "c3682e8d-7a90-50eb-b21a-6bc793882888",
+                  "91e830e7-da6b-504b-99fc-1e1e06f15e2d",
+                  "de67be64-1e7e-55a7-8567-b9ee5e68f40f"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.32204108,
+            "standardized_value": -0.47855,
+            "statement": "Weekly commit coefficient of variation: 0.322.",
+            "swot_category": "weakness"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "letta",
+      "company_name": "Letta",
+      "feature_coverage": 0.7,
+      "pc1": -0.942933,
+      "pc2": -2.65653,
+      "quadrant": "low_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.478526,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6313cb08-d9f6-508f-8a68-74d4895b69cd",
+                  "da9f76fc-6e9b-5987-87a6-541c274fa401",
+                  "7b38065d-5e47-5c14-9d35-30d99a2ba090",
+                  "dccc0927-0a0e-581f-adf6-2e4f7b482be7",
+                  "ffbc7566-eafa-59b1-9301-49a625154510",
+                  "14a87316-2cbd-542e-81a2-5510d528a4e8",
+                  "1df1ffee-16ca-5d89-9589-2b05d16b46be",
+                  "f4adb080-4129-51e3-8729-fa2be35dc060"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.8819171,
+            "standardized_value": 1.885292,
+            "statement": "Weekly commit coefficient of variation: 0.882.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.376707,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6313cb08-d9f6-508f-8a68-74d4895b69cd",
+                  "da9f76fc-6e9b-5987-87a6-541c274fa401",
+                  "7b38065d-5e47-5c14-9d35-30d99a2ba090",
+                  "dccc0927-0a0e-581f-adf6-2e4f7b482be7",
+                  "ffbc7566-eafa-59b1-9301-49a625154510",
+                  "14a87316-2cbd-542e-81a2-5510d528a4e8",
+                  "1df1ffee-16ca-5d89-9589-2b05d16b46be",
+                  "f4adb080-4129-51e3-8729-fa2be35dc060"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.5,
+            "standardized_value": 1.285692,
+            "statement": "First-half to second-half relative commit change: -0.500.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.29037,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-10-01T13:52:33Z to 2026-11-21T08:03:10.522630+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.771851,
+            "statement": "Comparable public career population changed from 4 to 4.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.801545,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6313cb08-d9f6-508f-8a68-74d4895b69cd",
+                  "da9f76fc-6e9b-5987-87a6-541c274fa401",
+                  "7b38065d-5e47-5c14-9d35-30d99a2ba090",
+                  "dccc0927-0a0e-581f-adf6-2e4f7b482be7",
+                  "ffbc7566-eafa-59b1-9301-49a625154510",
+                  "14a87316-2cbd-542e-81a2-5510d528a4e8",
+                  "1df1ffee-16ca-5d89-9589-2b05d16b46be",
+                  "f4adb080-4129-51e3-8729-fa2be35dc060"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 0.40546511,
+            "standardized_value": -1.712374,
+            "statement": "Mean observed weekly default-branch commits: 0.50.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.692225,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6313cb08-d9f6-508f-8a68-74d4895b69cd",
+                  "da9f76fc-6e9b-5987-87a6-541c274fa401",
+                  "7b38065d-5e47-5c14-9d35-30d99a2ba090",
+                  "dccc0927-0a0e-581f-adf6-2e4f7b482be7",
+                  "ffbc7566-eafa-59b1-9301-49a625154510",
+                  "14a87316-2cbd-542e-81a2-5510d528a4e8",
+                  "1df1ffee-16ca-5d89-9589-2b05d16b46be",
+                  "f4adb080-4129-51e3-8729-fa2be35dc060"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.5,
+            "standardized_value": 1.285692,
+            "statement": "First-half to second-half relative commit change: -0.500.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.62775,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6313cb08-d9f6-508f-8a68-74d4895b69cd",
+                  "da9f76fc-6e9b-5987-87a6-541c274fa401",
+                  "7b38065d-5e47-5c14-9d35-30d99a2ba090",
+                  "dccc0927-0a0e-581f-adf6-2e4f7b482be7",
+                  "ffbc7566-eafa-59b1-9301-49a625154510",
+                  "14a87316-2cbd-542e-81a2-5510d528a4e8",
+                  "1df1ffee-16ca-5d89-9589-2b05d16b46be",
+                  "f4adb080-4129-51e3-8729-fa2be35dc060"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.8819171,
+            "standardized_value": 1.885292,
+            "statement": "Weekly commit coefficient of variation: 0.882.",
+            "swot_category": "weakness"
+          }
+        ]
+      }
+    },
+    {
+      "category": "agent_infrastructure",
+      "company_id": "llamaindex",
+      "company_name": "LlamaIndex",
+      "feature_coverage": 1.0,
+      "pc1": -3.51511,
+      "pc2": -1.516322,
+      "quadrant": "low_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -1.066945,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_career_list from 2026-09-21T04:42:00Z to 2026-11-21T09:58:07.956873+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-history-followup/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.66666667,
+            "standardized_value": 2.745374,
+            "statement": "Comparable public career population changed from 8 to 2.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.847413,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "33f9ffa9-36bf-5875-943a-b8fe60dcf220",
+                  "7ba68d19-e9d5-5bc7-b372-32da3054f0f0"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Apr/23/liteparse-for-the-web",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.567096,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "33f9ffa9-36bf-5875-943a-b8fe60dcf220",
+                  "7ba68d19-e9d5-5bc7-b372-32da3054f0f0"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Apr/23/liteparse-for-the-web",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": -1.346613,
+            "statement": "2 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.77902,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "d0bd97c8-5bb3-53dc-b455-bf976bf7a49a",
+                  "4b4bd4a1-90d6-562a-9b22-a01a12dad4c7",
+                  "28ff8bee-10a9-564f-9ca0-6cd977dd9568",
+                  "5f9613b3-4d86-5643-b741-e04fe9c93741",
+                  "faad4fee-b69a-5c7e-9f74-6138f5ec8a2e",
+                  "917eb6b9-da26-59ac-8d7a-bf3fa20006f6",
+                  "c11989c6-0182-5693-b11b-77c41f9d0db5",
+                  "7f7e6f29-e43f-59ab-9c01-de55ff9eff72"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.54166667,
+            "standardized_value": 1.446898,
+            "statement": "First-half to second-half relative commit change: -0.542.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.522464,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_career_list from 2026-09-21T04:42:00Z to 2026-11-21T09:58:07.956873+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-history-followup/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": -1.657936,
+            "statement": "Latest comparable public career population: 2 listings.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.373169,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "33f9ffa9-36bf-5875-943a-b8fe60dcf220",
+                  "7ba68d19-e9d5-5bc7-b372-32da3054f0f0"
+                ],
+                "source_urls": [
+                  "https://simonwillison.net/2026/Apr/23/liteparse-for-the-web",
+                  "https://latent.space/p/ainews-the-no-ai-slop-manifesto"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": 1.604964,
+            "statement": "2 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "modal",
+      "company_name": "Modal",
+      "feature_coverage": 0.7,
+      "pc1": -0.570347,
+      "pc2": 0.451074,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.774205,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "38528663-77f2-51b9-841e-248f27e3a9f5"
+                ],
+                "source_urls": [
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 0.69314718,
+            "standardized_value": -1.838409,
+            "statement": "1 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.201162,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "38528663-77f2-51b9-841e-248f27e3a9f5"
+                ],
+                "source_urls": [
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 1.0,
+            "standardized_value": -0.866025,
+            "statement": "1 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.178086,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "38528663-77f2-51b9-841e-248f27e3a9f5"
+                ],
+                "source_urls": [
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.69314718,
+            "standardized_value": 0.337287,
+            "statement": "1 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.290712,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "38528663-77f2-51b9-841e-248f27e3a9f5"
+                ],
+                "source_urls": [
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 0.69314718,
+            "standardized_value": -1.838409,
+            "statement": "1 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.236487,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "38528663-77f2-51b9-841e-248f27e3a9f5"
+                ],
+                "source_urls": [
+                  "https://latent.space/p/ainews-rip-pull-requests-2005-2026"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 1.0,
+            "standardized_value": -0.866025,
+            "statement": "1 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.220461,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "3b641fdc-e9f4-5136-abff-d0d34fd0c715",
+                  "17c3046b-1ec2-586f-9d49-0e8fe1950e43",
+                  "2a665eab-91f9-53fa-bccd-ae05e3c982bd",
+                  "67378e02-6af5-5d13-91e4-6b6e9f905efb",
+                  "610946fb-c41c-5533-8b19-4ec91d44df95",
+                  "46b96679-7945-5989-8a34-90d93c34d343",
+                  "b5122cb2-aaf4-54d9-a0d8-246c3ae7bff2",
+                  "a92d5095-2af7-5a74-9b89-e5abd0585e05"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 4.48582343,
+            "standardized_value": 0.470981,
+            "statement": "Mean observed weekly default-branch commits: 87.75.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "pinecone",
+      "company_name": "Pinecone",
+      "feature_coverage": 1.0,
+      "pc1": 2.98974,
+      "pc2": -1.051375,
+      "quadrant": "high_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 1.070227,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "da151391-3897-5ccd-8308-4514a46e7dd7",
+                  "a9d32948-2935-5975-8b8b-fb64ee5393c9",
+                  "36f012e6-e270-5aba-af1e-d3851016682e",
+                  "38d3e4ef-ef27-58b2-a06e-183e689d4968",
+                  "b7d562a1-abda-5c70-97e6-ab2168f1146e",
+                  "bc292203-0c46-5f2b-b5be-823762de2f3c",
+                  "03782a95-5628-5b11-9c4b-46fa42f2a42c",
+                  "d47c3487-65d3-522f-836f-6e1361c1e9fd"
+                ],
+                "source_urls": [
+                  "https://pinecone.io/blog/cost-usage-export",
+                  "https://pinecone.io/blog/pg-pinecone-railway",
+                  "https://pinecone.io/blog/index-conversion",
+                  "https://pinecone.io/blog/integrated-embedding-google",
+                  "https://pinecone.io/blog/integrated-embedding-openai",
+                  "https://pinecone.io/blog/webinar-recap-data-to-vectors-to-context",
+                  "https://pinecone.io/blog/introducing-pg-pinecone",
+                  "https://pinecone.io/blog/migrate-chroma-cloud-to-pinecone"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 4.30406509,
+            "standardized_value": 2.541337,
+            "statement": "73 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.966137,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "da151391-3897-5ccd-8308-4514a46e7dd7",
+                  "a9d32948-2935-5975-8b8b-fb64ee5393c9",
+                  "36f012e6-e270-5aba-af1e-d3851016682e",
+                  "38d3e4ef-ef27-58b2-a06e-183e689d4968",
+                  "b7d562a1-abda-5c70-97e6-ab2168f1146e",
+                  "bc292203-0c46-5f2b-b5be-823762de2f3c",
+                  "03782a95-5628-5b11-9c4b-46fa42f2a42c",
+                  "d47c3487-65d3-522f-836f-6e1361c1e9fd"
+                ],
+                "source_urls": [
+                  "https://pinecone.io/blog/cost-usage-export",
+                  "https://pinecone.io/blog/pg-pinecone-railway",
+                  "https://pinecone.io/blog/index-conversion",
+                  "https://pinecone.io/blog/integrated-embedding-google",
+                  "https://pinecone.io/blog/integrated-embedding-openai",
+                  "https://pinecone.io/blog/webinar-recap-data-to-vectors-to-context",
+                  "https://pinecone.io/blog/introducing-pg-pinecone",
+                  "https://pinecone.io/blog/migrate-chroma-cloud-to-pinecone"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.453958,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-06-12T20:32:31Z to 2026-11-21T08:03:11.679241+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.125,
+            "standardized_value": 1.206696,
+            "statement": "Comparable public career population changed from 7 to 8.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.425451,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "da151391-3897-5ccd-8308-4514a46e7dd7",
+                  "a9d32948-2935-5975-8b8b-fb64ee5393c9",
+                  "36f012e6-e270-5aba-af1e-d3851016682e",
+                  "38d3e4ef-ef27-58b2-a06e-183e689d4968",
+                  "b7d562a1-abda-5c70-97e6-ab2168f1146e",
+                  "bc292203-0c46-5f2b-b5be-823762de2f3c",
+                  "03782a95-5628-5b11-9c4b-46fa42f2a42c",
+                  "d47c3487-65d3-522f-836f-6e1361c1e9fd"
+                ],
+                "source_urls": [
+                  "https://pinecone.io/blog/cost-usage-export",
+                  "https://pinecone.io/blog/pg-pinecone-railway",
+                  "https://pinecone.io/blog/index-conversion",
+                  "https://pinecone.io/blog/integrated-embedding-google",
+                  "https://pinecone.io/blog/integrated-embedding-openai",
+                  "https://pinecone.io/blog/webinar-recap-data-to-vectors-to-context",
+                  "https://pinecone.io/blog/introducing-pg-pinecone",
+                  "https://pinecone.io/blog/migrate-chroma-cloud-to-pinecone"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.401867,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "da151391-3897-5ccd-8308-4514a46e7dd7",
+                  "a9d32948-2935-5975-8b8b-fb64ee5393c9",
+                  "36f012e6-e270-5aba-af1e-d3851016682e",
+                  "38d3e4ef-ef27-58b2-a06e-183e689d4968",
+                  "b7d562a1-abda-5c70-97e6-ab2168f1146e",
+                  "bc292203-0c46-5f2b-b5be-823762de2f3c",
+                  "03782a95-5628-5b11-9c4b-46fa42f2a42c",
+                  "d47c3487-65d3-522f-836f-6e1361c1e9fd"
+                ],
+                "source_urls": [
+                  "https://pinecone.io/blog/cost-usage-export",
+                  "https://pinecone.io/blog/pg-pinecone-railway",
+                  "https://pinecone.io/blog/index-conversion",
+                  "https://pinecone.io/blog/integrated-embedding-google",
+                  "https://pinecone.io/blog/integrated-embedding-openai",
+                  "https://pinecone.io/blog/webinar-recap-data-to-vectors-to-context",
+                  "https://pinecone.io/blog/introducing-pg-pinecone",
+                  "https://pinecone.io/blog/migrate-chroma-cloud-to-pinecone"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 4.30406509,
+            "standardized_value": 2.541337,
+            "statement": "73 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.349306,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "497dc86b-d4a7-5d44-a997-f0a3e0845703",
+                  "b6df2b21-ef67-5538-b540-1654589ce1d0",
+                  "6fbd2e78-9f84-5eda-aeb7-bf746613c687",
+                  "53057971-9a61-5314-b2a9-67230779ac30",
+                  "759f8f86-f270-5830-a28c-02dc2a6e0165",
+                  "4af0e24a-c434-598f-b77f-10234381ebfd",
+                  "f259ee0c-7a48-55a5-8b06-c3e8345f0a0e",
+                  "5f8591b3-73fe-5891-8b6f-a900805c3d45"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.648778,
+            "statement": "First-half to second-half relative commit change: +0.078.",
+            "swot_category": "threat"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "replicate",
+      "company_name": "Replicate",
+      "feature_coverage": 0.7,
+      "pc1": 2.107189,
+      "pc2": -0.842959,
+      "quadrant": "high_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.966137,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "dafc7d65-9b7e-515d-aef8-805e86538590",
+                  "5ac7f255-fdc8-59a2-ab70-17f58650db6f",
+                  "ea0e8118-450e-5802-9f56-f08907f82219",
+                  "56c169eb-bbfe-5ee7-a338-73f5358d1dc1",
+                  "a3ddbd6a-24c0-5c92-811a-137ed4dc9864",
+                  "d550aa23-0b07-5f16-8686-cf53f20f481b",
+                  "f6e08031-de35-5d79-870d-f98ff2ed8e90",
+                  "2dde3fbf-f0d1-5d15-beb9-760bd6219e95"
+                ],
+                "source_urls": [
+                  "https://replicate.com/blog/which-minimax-h3-model",
+                  "https://replicate.com/blog/kling-4",
+                  "https://replicate.com/blog/flux-3",
+                  "https://replicate.com/blog/krea-2",
+                  "https://replicate.com/blog/seedance-2",
+                  "https://replicate.com/blog/how-to-prompt-seedream-5",
+                  "https://replicate.com/blog/recraft-v4",
+                  "https://replicate.com/blog/isaac-01"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.466582,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "4f3838fb-fe24-5c03-8ee2-1b4664fb9218",
+                  "4ad00643-d2e6-5f31-b11d-f0355246d14b",
+                  "4ebba272-7fc1-54e5-af58-68cb5c7c7243",
+                  "6695891a-f12f-5aad-830b-b047250fe0ec",
+                  "c37ae041-ae87-5012-8c4e-6b40f7d4c476",
+                  "86847853-a8b9-5720-a499-cf797bc4480d",
+                  "d4aa71a1-87b7-5723-9f92-14c6decb83ae",
+                  "ad4b47ca-a3cf-5939-a034-c136be255063"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.838234,
+            "statement": "Weekly commit coefficient of variation: 0.000.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": 0.201162,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "dafc7d65-9b7e-515d-aef8-805e86538590",
+                  "5ac7f255-fdc8-59a2-ab70-17f58650db6f",
+                  "ea0e8118-450e-5802-9f56-f08907f82219",
+                  "56c169eb-bbfe-5ee7-a338-73f5358d1dc1",
+                  "a3ddbd6a-24c0-5c92-811a-137ed4dc9864",
+                  "d550aa23-0b07-5f16-8686-cf53f20f481b",
+                  "f6e08031-de35-5d79-870d-f98ff2ed8e90",
+                  "2dde3fbf-f0d1-5d15-beb9-760bd6219e95"
+                ],
+                "source_urls": [
+                  "https://replicate.com/blog/which-minimax-h3-model",
+                  "https://replicate.com/blog/kling-4",
+                  "https://replicate.com/blog/flux-3",
+                  "https://replicate.com/blog/krea-2",
+                  "https://replicate.com/blog/seedance-2",
+                  "https://replicate.com/blog/how-to-prompt-seedream-5",
+                  "https://replicate.com/blog/recraft-v4",
+                  "https://replicate.com/blog/isaac-01"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 1.0,
+            "standardized_value": -0.866025,
+            "statement": "1 source types were represented in the retained records.",
+            "swot_category": "strength"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.903102,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "4f3838fb-fe24-5c03-8ee2-1b4664fb9218",
+                  "4ad00643-d2e6-5f31-b11d-f0355246d14b",
+                  "4ebba272-7fc1-54e5-af58-68cb5c7c7243",
+                  "6695891a-f12f-5aad-830b-b047250fe0ec",
+                  "c37ae041-ae87-5012-8c4e-6b40f7d4c476",
+                  "86847853-a8b9-5720-a499-cf797bc4480d",
+                  "d4aa71a1-87b7-5723-9f92-14c6decb83ae",
+                  "ad4b47ca-a3cf-5939-a034-c136be255063"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.929334,
+            "statement": "Mean observed weekly default-branch commits: 0.00.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.612081,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "4f3838fb-fe24-5c03-8ee2-1b4664fb9218",
+                  "4ad00643-d2e6-5f31-b11d-f0355246d14b",
+                  "4ebba272-7fc1-54e5-af58-68cb5c7c7243",
+                  "6695891a-f12f-5aad-830b-b047250fe0ec",
+                  "c37ae041-ae87-5012-8c4e-6b40f7d4c476",
+                  "86847853-a8b9-5720-a499-cf797bc4480d",
+                  "d4aa71a1-87b7-5723-9f92-14c6decb83ae",
+                  "ad4b47ca-a3cf-5939-a034-c136be255063"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.838234,
+            "statement": "Weekly commit coefficient of variation: 0.000.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.425451,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "dafc7d65-9b7e-515d-aef8-805e86538590",
+                  "5ac7f255-fdc8-59a2-ab70-17f58650db6f",
+                  "ea0e8118-450e-5802-9f56-f08907f82219",
+                  "56c169eb-bbfe-5ee7-a338-73f5358d1dc1",
+                  "a3ddbd6a-24c0-5c92-811a-137ed4dc9864",
+                  "d550aa23-0b07-5f16-8686-cf53f20f481b",
+                  "f6e08031-de35-5d79-870d-f98ff2ed8e90",
+                  "2dde3fbf-f0d1-5d15-beb9-760bd6219e95"
+                ],
+                "source_urls": [
+                  "https://replicate.com/blog/which-minimax-h3-model",
+                  "https://replicate.com/blog/kling-4",
+                  "https://replicate.com/blog/flux-3",
+                  "https://replicate.com/blog/krea-2",
+                  "https://replicate.com/blog/seedance-2",
+                  "https://replicate.com/blog/how-to-prompt-seedream-5",
+                  "https://replicate.com/blog/recraft-v4",
+                  "https://replicate.com/blog/isaac-01"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "sourcegraph",
+      "company_name": "Sourcegraph",
+      "feature_coverage": 0.6,
+      "pc1": 2.562144,
+      "pc2": -0.876276,
+      "quadrant": "high_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": 0.966137,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "1b45607b-a06d-58b0-8f5e-cce159f78151",
+                  "641a6346-df97-5345-ba54-48156e5aee8d",
+                  "0e52dc12-b9ab-565b-b790-fa0b4974cf54",
+                  "65422bb0-c905-5e73-98a6-a0a8b95e2428",
+                  "2dbacea0-b5b9-5025-a248-85a10069502f",
+                  "72784444-0f6c-5f36-bac2-d70ebb1aa039",
+                  "aca85303-aea0-5a43-893b-c8e4bb55a095",
+                  "b7086ca6-e139-51af-867e-45b2aa151b25"
+                ],
+                "source_urls": [
+                  "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+                  "https://sourcegraph.com/blog/credit-pricing-update",
+                  "https://sourcegraph.com/blog/java4shell-cve-2026-114938-find-vulnerable-jdk",
+                  "https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents",
+                  "https://sourcegraph.com/blog/big-code-report-2026",
+                  "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot",
+                  "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+                  "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": 0.625798,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "1b45607b-a06d-58b0-8f5e-cce159f78151",
+                  "641a6346-df97-5345-ba54-48156e5aee8d",
+                  "0e52dc12-b9ab-565b-b790-fa0b4974cf54",
+                  "65422bb0-c905-5e73-98a6-a0a8b95e2428",
+                  "2dbacea0-b5b9-5025-a248-85a10069502f",
+                  "72784444-0f6c-5f36-bac2-d70ebb1aa039",
+                  "aca85303-aea0-5a43-893b-c8e4bb55a095",
+                  "b7086ca6-e139-51af-867e-45b2aa151b25"
+                ],
+                "source_urls": [
+                  "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+                  "https://sourcegraph.com/blog/credit-pricing-update",
+                  "https://sourcegraph.com/blog/java4shell-cve-2026-114938-find-vulnerable-jdk",
+                  "https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents",
+                  "https://sourcegraph.com/blog/big-code-report-2026",
+                  "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot",
+                  "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+                  "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 3.4339872,
+            "standardized_value": 1.486004,
+            "statement": "30 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.453958,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-09-24T21:23:20Z to 2026-11-21T08:03:10.531780+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_growth",
+            "feature_name": "public hiring growth",
+            "imputed": false,
+            "raw_value": 0.125,
+            "standardized_value": 1.206696,
+            "statement": "Comparable public career population changed from 7 to 8.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.425451,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "1b45607b-a06d-58b0-8f5e-cce159f78151",
+                  "641a6346-df97-5345-ba54-48156e5aee8d",
+                  "0e52dc12-b9ab-565b-b790-fa0b4974cf54",
+                  "65422bb0-c905-5e73-98a6-a0a8b95e2428",
+                  "2dbacea0-b5b9-5025-a248-85a10069502f",
+                  "72784444-0f6c-5f36-bac2-d70ebb1aa039",
+                  "aca85303-aea0-5a43-893b-c8e4bb55a095",
+                  "b7086ca6-e139-51af-867e-45b2aa151b25"
+                ],
+                "source_urls": [
+                  "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+                  "https://sourcegraph.com/blog/credit-pricing-update",
+                  "https://sourcegraph.com/blog/java4shell-cve-2026-114938-find-vulnerable-jdk",
+                  "https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents",
+                  "https://sourcegraph.com/blog/big-code-report-2026",
+                  "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot",
+                  "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+                  "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part"
+                ]
+              }
+            ],
+            "feature_id": "public_voice_attention",
+            "feature_name": "public voice attention",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -1.829822,
+            "statement": "0 distinct public-commentary origins were linked.",
+            "swot_category": "opportunity"
+          },
+          {
+            "contribution": -0.236487,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "1b45607b-a06d-58b0-8f5e-cce159f78151",
+                  "641a6346-df97-5345-ba54-48156e5aee8d",
+                  "0e52dc12-b9ab-565b-b790-fa0b4974cf54",
+                  "65422bb0-c905-5e73-98a6-a0a8b95e2428",
+                  "2dbacea0-b5b9-5025-a248-85a10069502f",
+                  "72784444-0f6c-5f36-bac2-d70ebb1aa039",
+                  "aca85303-aea0-5a43-893b-c8e4bb55a095",
+                  "b7086ca6-e139-51af-867e-45b2aa151b25"
+                ],
+                "source_urls": [
+                  "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+                  "https://sourcegraph.com/blog/credit-pricing-update",
+                  "https://sourcegraph.com/blog/java4shell-cve-2026-114938-find-vulnerable-jdk",
+                  "https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents",
+                  "https://sourcegraph.com/blog/big-code-report-2026",
+                  "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot",
+                  "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+                  "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 1.0,
+            "standardized_value": -0.866025,
+            "statement": "1 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.234985,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "1b45607b-a06d-58b0-8f5e-cce159f78151",
+                  "641a6346-df97-5345-ba54-48156e5aee8d",
+                  "0e52dc12-b9ab-565b-b790-fa0b4974cf54",
+                  "65422bb0-c905-5e73-98a6-a0a8b95e2428",
+                  "2dbacea0-b5b9-5025-a248-85a10069502f",
+                  "72784444-0f6c-5f36-bac2-d70ebb1aa039",
+                  "aca85303-aea0-5a43-893b-c8e4bb55a095",
+                  "b7086ca6-e139-51af-867e-45b2aa151b25"
+                ],
+                "source_urls": [
+                  "https://sourcegraph.com/blog/ruby2shell-cve-2026-132825-find-vulnerable-ruby",
+                  "https://sourcegraph.com/blog/credit-pricing-update",
+                  "https://sourcegraph.com/blog/java4shell-cve-2026-114938-find-vulnerable-jdk",
+                  "https://sourcegraph.com/blog/monorepo-code-search-ai-coding-agents",
+                  "https://sourcegraph.com/blog/big-code-report-2026",
+                  "https://sourcegraph.com/blog/what-we-learned-building-a-pr-approval-bot",
+                  "https://sourcegraph.com/blog/sunsetting-cody-future-of-code-intelligence",
+                  "https://sourcegraph.com/blog/php2shell-patching-php-is-easy-finding-it-is-the-hard-part"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 3.4339872,
+            "standardized_value": 1.486004,
+            "statement": "30 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "wandb",
+      "company_name": "Weights & Biases",
+      "feature_coverage": 0.4,
+      "pc1": -0.802261,
+      "pc2": -1.374019,
+      "quadrant": "low_pc1__low_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.541262,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.64516129,
+            "standardized_value": 1.847313,
+            "statement": "First-half to second-half relative commit change: -0.645.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.261493,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.67939475,
+            "standardized_value": 1.030226,
+            "statement": "Weekly commit coefficient of variation: 0.679.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": 0.013574,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.504859,
+            "statement": "First-half to second-half relative commit change: -0.645.",
+            "swot_category": "opportunity"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": -0.994606,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_decline",
+            "feature_name": "repository decline",
+            "imputed": false,
+            "raw_value": 0.64516129,
+            "standardized_value": 1.847313,
+            "statement": "First-half to second-half relative commit change: -0.645.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": -0.343037,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_volatility",
+            "feature_name": "repository volatility",
+            "imputed": false,
+            "raw_value": 0.67939475,
+            "standardized_value": 1.030226,
+            "statement": "Weekly commit coefficient of variation: 0.679.",
+            "swot_category": "weakness"
+          },
+          {
+            "contribution": -0.171005,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "6f8a7d97-a3ce-5726-be1d-85eac8ee1923",
+                  "ee465aa1-196e-5dfe-9010-fa1da8bef9a7",
+                  "fe1e1b22-ecc2-5067-ad68-d6bd6eb6b9d3",
+                  "c259029d-dd49-58be-b734-d516201fcad2",
+                  "e94600af-a127-5110-9e69-3113ba33c02f",
+                  "7856302c-1013-59b1-955e-7dc4370b2fe2",
+                  "c9a6dee1-968f-5428-8105-242d1a806918",
+                  "575731cc-1ce1-5bfa-989c-8ab318dc6f0c"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_growth",
+            "feature_name": "repository growth",
+            "imputed": false,
+            "raw_value": 0.0,
+            "standardized_value": -0.504859,
+            "statement": "First-half to second-half relative commit change: -0.645.",
+            "swot_category": "opportunity"
+          }
+        ]
+      }
+    },
+    {
+      "category": "developer_tools",
+      "company_id": "weaviate",
+      "company_name": "Weaviate",
+      "feature_coverage": 1.0,
+      "pc1": -1.37291,
+      "pc2": 1.075014,
+      "quadrant": "low_pc1__high_pc2",
+      "top_contributions": {
+        "pc1": [
+          {
+            "contribution": -0.603486,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "e4e374e2-8b9e-52e2-b421-5379347a2c8f",
+                  "d1ee2994-45c1-5bf8-be87-578be6e152d0",
+                  "417fe496-910a-52c2-be60-0d4cd9f9d6ac",
+                  "2adccf3f-fd74-52ab-827c-15f57b1ba000",
+                  "cf71b592-e520-51e3-8734-d9c9e382676c",
+                  "1cf9f2e6-c92a-5a65-b891-e740fa6df545",
+                  "3d3ec88b-b5ad-5b66-a722-97da5765348e",
+                  "22e49bcf-4805-501b-9b0e-bf71e80a9b12"
+                ],
+                "source_urls": [
+                  "https://weaviate.io/blog/developer-experience-agentic-age",
+                  "https://weaviate.io/blog/weaviate-1-40-release",
+                  "https://weaviate.io/blog/graphql-api-deprecation",
+                  "https://weaviate.io/blog/weaviate-emudhra-response",
+                  "https://weaviate.io/blog/weaviate-security-release-nearobject-2026",
+                  "https://weaviate.io/blog/pathseer-filtered-vector-search",
+                  "https://weaviate.io/blog/weaviate-security-release-googlemodules-2026",
+                  "https://weaviate.io/blog/4-bit-rotational-quantization"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 2.0,
+            "standardized_value": 2.598076,
+            "statement": "2 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.526983,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-27T19:59:45Z to 2026-11-21T10:10:30.208217+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_contraction",
+            "feature_name": "public hiring contraction",
+            "imputed": false,
+            "raw_value": 0.4,
+            "standardized_value": 1.355988,
+            "statement": "Comparable public career population changed from 4 to 2.",
+            "swot_category": "threat"
+          },
+          {
+            "contribution": 0.450624,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "e4e374e2-8b9e-52e2-b421-5379347a2c8f",
+                  "d1ee2994-45c1-5bf8-be87-578be6e152d0",
+                  "417fe496-910a-52c2-be60-0d4cd9f9d6ac",
+                  "2adccf3f-fd74-52ab-827c-15f57b1ba000",
+                  "cf71b592-e520-51e3-8734-d9c9e382676c",
+                  "1cf9f2e6-c92a-5a65-b891-e740fa6df545",
+                  "3d3ec88b-b5ad-5b66-a722-97da5765348e",
+                  "22e49bcf-4805-501b-9b0e-bf71e80a9b12"
+                ],
+                "source_urls": [
+                  "https://weaviate.io/blog/developer-experience-agentic-age",
+                  "https://weaviate.io/blog/weaviate-1-40-release",
+                  "https://weaviate.io/blog/graphql-api-deprecation",
+                  "https://weaviate.io/blog/weaviate-emudhra-response",
+                  "https://weaviate.io/blog/weaviate-security-release-nearobject-2026",
+                  "https://weaviate.io/blog/pathseer-filtered-vector-search",
+                  "https://weaviate.io/blog/weaviate-security-release-googlemodules-2026",
+                  "https://weaviate.io/blog/4-bit-rotational-quantization"
+                ]
+              }
+            ],
+            "feature_id": "documentary_evidence_depth",
+            "feature_name": "documentary evidence depth",
+            "imputed": false,
+            "raw_value": 3.09104245,
+            "standardized_value": 1.07004,
+            "statement": "21 distinct documentary origin clusters were retained.",
+            "swot_category": "strength"
+          }
+        ],
+        "pc2": [
+          {
+            "contribution": 0.70946,
+            "evidence": [
+              {
+                "note": "Frozen study-slice records plus the dated public-voice extension.",
+                "path": "evaluation/sueda-delivery-corpus/study-records.jsonl",
+                "record_ids": [
+                  "e4e374e2-8b9e-52e2-b421-5379347a2c8f",
+                  "d1ee2994-45c1-5bf8-be87-578be6e152d0",
+                  "417fe496-910a-52c2-be60-0d4cd9f9d6ac",
+                  "2adccf3f-fd74-52ab-827c-15f57b1ba000",
+                  "cf71b592-e520-51e3-8734-d9c9e382676c",
+                  "1cf9f2e6-c92a-5a65-b891-e740fa6df545",
+                  "3d3ec88b-b5ad-5b66-a722-97da5765348e",
+                  "22e49bcf-4805-501b-9b0e-bf71e80a9b12"
+                ],
+                "source_urls": [
+                  "https://weaviate.io/blog/developer-experience-agentic-age",
+                  "https://weaviate.io/blog/weaviate-1-40-release",
+                  "https://weaviate.io/blog/graphql-api-deprecation",
+                  "https://weaviate.io/blog/weaviate-emudhra-response",
+                  "https://weaviate.io/blog/weaviate-security-release-nearobject-2026",
+                  "https://weaviate.io/blog/pathseer-filtered-vector-search",
+                  "https://weaviate.io/blog/weaviate-security-release-googlemodules-2026",
+                  "https://weaviate.io/blog/4-bit-rotational-quantization"
+                ]
+              }
+            ],
+            "feature_id": "source_diversity",
+            "feature_name": "source diversity",
+            "imputed": false,
+            "raw_value": 2.0,
+            "standardized_value": 2.598076,
+            "statement": "2 source types were represented in the retained records.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": 0.686947,
+            "evidence": [
+              {
+                "note": "Eight complete ISO weeks of observed default-branch commits where available.",
+                "path": "evaluation/cohort-history-v2/signals/series.json",
+                "record_ids": [
+                  "3378f430-36c5-5624-9dda-edc42b8437e7",
+                  "9e256cff-912a-57fd-b114-2a5c2c359f18",
+                  "b2c1c859-3e5d-50fb-8d0f-894b17e54ae3",
+                  "8d164b3d-49df-5720-b528-9e1ae19f47d4",
+                  "6efb0030-17db-58ed-81d5-3a7a6fde076d",
+                  "fcf43a13-78ae-5b53-b074-0c504fa31db8",
+                  "16b34609-1315-5239-b86e-7713bc68b57c",
+                  "7b7f395b-a170-532d-a25d-9f8845536d5f"
+                ],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "repository_scale",
+            "feature_name": "repository activity scale",
+            "imputed": false,
+            "raw_value": 6.34826448,
+            "standardized_value": 1.467553,
+            "statement": "Mean observed weekly default-branch commits: 570.50.",
+            "swot_category": "strength"
+          },
+          {
+            "contribution": -0.522464,
+            "evidence": [
+              {
+                "note": "Comparable complete_official_ats_board from 2026-05-27T19:59:45Z to 2026-11-21T10:10:30.208217+00:00; listing changes do not establish hires.",
+                "path": "evaluation/cohort-ats-history/review.json",
+                "record_ids": [],
+                "source_urls": []
+              }
+            ],
+            "feature_id": "hiring_scale",
+            "feature_name": "public hiring scale",
+            "imputed": false,
+            "raw_value": 1.09861229,
+            "standardized_value": -1.657936,
+            "statement": "Latest comparable public career population: 2 listings.",
+            "swot_category": "strength"
+          }
+        ]
+      }
+    }
+  ],
+  "company_count": 18,
+  "features": [
+    {
+      "feature_id": "documentary_evidence_depth",
+      "interpretation": "log count of distinct documentary origin clusters in the frozen study slice",
+      "mean_before_standardization": 2.20883878,
+      "name": "documentary evidence depth",
+      "observed_company_count": 8,
+      "scale_before_standardization": 0.82445828,
+      "swot_category": "strength",
+      "unit": "log1p origins"
+    },
+    {
+      "feature_id": "source_diversity",
+      "interpretation": "number of observed source types represented in the frozen study slice",
+      "mean_before_standardization": 1.25,
+      "name": "source diversity",
+      "observed_company_count": 8,
+      "scale_before_standardization": 0.28867513,
+      "swot_category": "strength",
+      "unit": "source types"
+    },
+    {
+      "feature_id": "repository_scale",
+      "interpretation": "log mean of observed weekly default-branch commit counts",
+      "mean_before_standardization": 3.60563193,
+      "name": "repository activity scale",
+      "observed_company_count": 17,
+      "scale_before_standardization": 1.8688477,
+      "swot_category": "strength",
+      "unit": "log1p weekly commits"
+    },
+    {
+      "feature_id": "hiring_scale",
+      "interpretation": "log count of listings in the latest comparable public career population",
+      "mean_before_standardization": 2.10459629,
+      "name": "public hiring scale",
+      "observed_company_count": 13,
+      "scale_before_standardization": 0.60676881,
+      "swot_category": "strength",
+      "unit": "log1p listings"
+    },
+    {
+      "feature_id": "repository_growth",
+      "interpretation": "positive relative change from the first four to the last four observed weeks",
+      "mean_before_standardization": 0.18568845,
+      "name": "repository growth",
+      "observed_company_count": 17,
+      "scale_before_standardization": 0.36780243,
+      "swot_category": "opportunity",
+      "unit": "relative change"
+    },
+    {
+      "feature_id": "hiring_growth",
+      "interpretation": "positive relative change in a comparable public career population",
+      "mean_before_standardization": 0.04876374,
+      "name": "public hiring growth",
+      "observed_company_count": 13,
+      "scale_before_standardization": 0.06317769,
+      "swot_category": "opportunity",
+      "unit": "relative change"
+    },
+    {
+      "feature_id": "public_voice_attention",
+      "interpretation": "log count of distinct public-commentary origins linked to the company",
+      "mean_before_standardization": 0.5852664,
+      "name": "public voice attention",
+      "observed_company_count": 8,
+      "scale_before_standardization": 0.31984882,
+      "swot_category": "opportunity",
+      "unit": "log1p origins"
+    },
+    {
+      "feature_id": "repository_decline",
+      "interpretation": "negative relative change from the first four to the last four observed weeks",
+      "mean_before_standardization": 0.16768877,
+      "name": "repository decline",
+      "observed_company_count": 17,
+      "scale_before_standardization": 0.25846871,
+      "swot_category": "threat",
+      "unit": "relative change magnitude"
+    },
+    {
+      "feature_id": "repository_volatility",
+      "interpretation": "coefficient of variation in observed weekly default-branch commit counts",
+      "mean_before_standardization": 0.4353857,
+      "name": "repository volatility",
+      "observed_company_count": 17,
+      "scale_before_standardization": 0.23685002,
+      "swot_category": "weakness",
+      "unit": "coefficient of variation"
+    },
+    {
+      "feature_id": "hiring_contraction",
+      "interpretation": "negative relative change in a comparable public career population",
+      "mean_before_standardization": 0.13974359,
+      "name": "public hiring contraction",
+      "observed_company_count": 13,
+      "scale_before_standardization": 0.19193126,
+      "swot_category": "threat",
+      "unit": "relative change magnitude"
+    }
+  ],
+  "input_sha256": {
+    "data/registry/cohort.json": "ff52cd12890bcd8fdabd105fd7ffc353fec8fbbab3f8bf9f251f1d9462c190d5",
+    "evaluation/cohort-ats-history/review.json": "b2437b30bd87fad25a5b24f16840d8c7e5d653040810a1d43b2dbc26d4cb7018",
+    "evaluation/cohort-history-followup/review.json": "ad8c5fa5b7d3d2fed0d674954ec52b7a326663e40692ad8d8aa15ffd7e29cce2",
+    "evaluation/cohort-history-v2/signals/series.json": "b6a1be20620b9dc2aa117e6bb8f1e21e70b5d58d7f400f13f404238bc2c77220",
+    "evaluation/remaining-history-discovery/review.json": "f9dbf58e30a93a82895983a1b4dd30cdeeb0b8f7ce2650346f49519d67a80db2",
+    "evaluation/sueda-delivery-corpus/study-records.jsonl": "9e71ef61c9c0887ff75c1003e02b480319badb1f02f6325f2e63f387bb6ed563",
+    "evaluation/sueda-evidence-extension/public-voice-records.jsonl": "8e04512445d59a416181ac482a6d1f3b66b553529bb0b6acfd0a950a86817639"
+  },
+  "limitations": [
+    "The cohort contains 18 companies, so the PCA is exploratory and sensitive to feature selection.",
+    "Mean imputation keeps companies with incomplete public evidence in the matrix; feature_coverage reports that uncertainty.",
+    "Job-list changes describe public listing stocks, not completed hires, headcount, revenue, valuation, or causal growth.",
+    "Default-branch commits are one public operational signal and do not measure all engineering activity.",
+    "The matrix supports comparison and evidence navigation; it is not an investment recommendation or Gartner rating."
+  ],
+  "method": {
+    "axis_policy": "axis names are generated from the two largest absolute loadings; no strategic/execution axes are preset",
+    "missing_value_policy": "cohort-mean imputation; feature coverage remains visible per company",
+    "name": "standardized PCA over structured SWOT features",
+    "quadrant_policy": "zero-centered PCA scores define four descriptive regions; regions are not ratings"
+  },
+  "observation_count": 131
+}

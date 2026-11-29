@@ -1,0 +1,80 @@
+{
+  "method": "signals.ewma TrendConfig alpha=0.4 window=8 threshold=2.0",
+  "records": "evaluation/cohort-history-v2/records.jsonl",
+  "record_count": 144,
+  "source_type": "github",
+  "companies": 17,
+  "weeks": [
+    "2026-W39",
+    "2026-W46"
+  ],
+  "company_commit_weeks_scored": 136,
+  "company_weeks_with_z_at_least_2": 6,
+  "two_cluster_alerts": 0,
+  "rising_weeks": [
+    {
+      "company_id": "crewai",
+      "iso_week": "2026-W42",
+      "z_score": 2.535,
+      "value": 35.0,
+      "ewma_baseline": 18.96,
+      "origin_clusters": [
+        "715b6bc81ab4b4ff"
+      ]
+    },
+    {
+      "company_id": "pinecone",
+      "iso_week": "2026-W42",
+      "z_score": 6.91,
+      "value": 30.0,
+      "ewma_baseline": 15.28,
+      "origin_clusters": [
+        "429706df6266cb91"
+      ]
+    },
+    {
+      "company_id": "crewai",
+      "iso_week": "2026-W43",
+      "z_score": 2.718,
+      "value": 59.0,
+      "ewma_baseline": 25.38,
+      "origin_clusters": [
+        "715b6bc81ab4b4ff"
+      ]
+    },
+    {
+      "company_id": "pinecone",
+      "iso_week": "2026-W43",
+      "z_score": 7.201,
+      "value": 39.0,
+      "ewma_baseline": 21.17,
+      "origin_clusters": [
+        "429706df6266cb91"
+      ]
+    },
+    {
+      "company_id": "arize",
+      "iso_week": "2026-W44",
+      "z_score": 2.132,
+      "value": 148.0,
+      "ewma_baseline": 77.65,
+      "origin_clusters": [
+        "1db29eb9ab4f9cb8"
+      ]
+    },
+    {
+      "company_id": "crewai",
+      "iso_week": "2026-W44",
+      "z_score": 2.671,
+      "value": 78.0,
+      "ewma_baseline": 38.83,
+      "origin_clusters": [
+        "715b6bc81ab4b4ff"
+      ]
+    }
+  ],
+  "rising_with_new_mlops_hiring": 0,
+  "trend_precision_at_5": null,
+  "trend_precision_reason": "No labeled set of true trends, so Precision@5 is not scored.",
+  "note": "Each rising week has one origin cluster. The stated alert rule also requires two independent clusters, so no alert fires."
+}
