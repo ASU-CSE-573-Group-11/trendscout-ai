@@ -168,20 +168,20 @@ def compare_boards(before,after,before_at,after_at):
 
 def replay(out):
     """Rebuild normalized evidence from the frozen raw sources, offline."""
-    manifest=json.loads((out/'manifest.json').read_text())
+    manifest=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
     sources={Path(s['file']).name:s for s in manifest['sources']}
     for source in sources.values():
         if sha((out/source['file']).read_bytes())!=source['sha256']:
             raise ValueError('raw source checksum mismatch')
     for name,digest in manifest['output_sha256'].items():
         if sha((out/name).read_bytes())!=digest:raise ValueError('normalized output checksum mismatch')
-    cohort=json.loads((out/'cohort.json').read_text())
+    cohort=json.loads((out/'cohort.json').read_text(encoding="utf-8"))
     if sha((out/'cohort.json').read_bytes())!=manifest['cohort_sha256']:
         raise ValueError('cohort checksum mismatch')
     voices=[]
     for source_id,publisher,_ in VOICES:
         source=sources[source_id+'.html']
-        page=article((out/source['file']).read_text())
+        page=article((out/source['file']).read_text(encoding="utf-8"))
         voices.extend(public_voice_records(page,source['response_url'],publisher,manifest['observed_at'],cohort))
     archive=manifest['archive_capture']
     old_source=sources['langchain-archived.json']
@@ -189,18 +189,18 @@ def replay(out):
         raise ValueError('archive capture provenance mismatch')
     if archive['payload_sha256']!=old_source['sha256'] or archive['url']!=old_source['response_url']:
         raise ValueError('archive source binding mismatch')
-    old=json.loads((out/old_source['file']).read_text())
+    old=json.loads((out/old_source['file']).read_text(encoding="utf-8"))
     current_source=sources['langchain-current.json']
-    current=json.loads((out/current_source['file']).read_text())
+    current=json.loads((out/current_source['file']).read_text(encoding="utf-8"))
     current_at=current_source['retrieved_at']
     jobs=job_records(old,old_source['response_url'],archive['captured_at'],manifest['observed_at'],archive)
     jobs+=job_records(current,BOARD,current_at,current_at)
-    stored=lambda name:[json.loads(line) for line in (out/name).read_text().splitlines() if line.strip()]
+    stored=lambda name:[json.loads(line) for line in (out/name).read_text(encoding="utf-8").splitlines() if line.strip()]
     if voices!=stored('public-voice-records.jsonl') or jobs!=stored('job-observations.jsonl'):
         raise ValueError('replayed records differ from frozen normalized evidence')
     if validate_records(voices+jobs):raise ValueError('invalid normalized evidence')
     comparison=compare_boards(old,current,archive['captured_at'],current_at)
-    if comparison!=json.loads((out/'hiring-comparison.json').read_text()):
+    if comparison!=json.loads((out/'hiring-comparison.json').read_text(encoding="utf-8")):
         raise ValueError('posting comparison differs from source snapshots')
     return {'status':'offline_replay_verified','public_voice_documents':manifest['public_voice_documents'],
         'public_voice_associations':len(voices),'job_observations':len(jobs),
@@ -218,7 +218,7 @@ def collect(out):
             'retrieved_at':utc_now(),'sha256':sha(r.content),'memento_datetime':r.headers.get('Memento-Datetime')})
         return r
     cohort=load_cohort()
-    (out/'cohort.json').write_text(json.dumps(cohort,indent=2)+'\n')
+    (out/'cohort.json').write_bytes((json.dumps(cohort,indent=2)+'\n').encode('utf-8'))
     for source_id,publisher,url in VOICES:
         response=fetch(source_id+'.html',url);page=article(response.text)
         if not '2025-11-01'<=page['published_at'][:10]<='2026-11-21':
@@ -251,9 +251,9 @@ def collect(out):
     comparison=compare_boards(old.json(),current.json(),captured_at,current_at)
     if validate_records(records+jobs):raise ValueError('invalid extension record')
     for name,value in [('articles.json',articles),('hiring-comparison.json',comparison)]:
-        (out/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+        (out/name).write_bytes((json.dumps(value,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     for name,items in [('public-voice-records.jsonl',records),('job-observations.jsonl',jobs)]:
-        (out/name).write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in items))
+        (out/name).write_bytes((''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in items)).encode('utf-8'))
     manifest={'observed_at':observed,'observed_at_basis':'UTC collection start; individual response retrieval times retained in sources.',
         'cohort_sha256':sha((out/'cohort.json').read_bytes()),
         'study_window':{'start':'2025-11-01','end':'2026-11-21'},
@@ -265,7 +265,7 @@ def collect(out):
             'Date-only article publications are explicitly marked; midnight is normalization only.',
             'Multiple company passages from one article share one documentary origin.',
             'No personal independent annotation or participant measurements generated.']}
-    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (out/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode('utf-8'))
     print(json.dumps({'public_voice_documents':len(articles),'job_observations':len(jobs),
                       'baseline':comparison['baseline_listed_postings'],'latest':comparison['latest_listed_postings'],
                       'net_change':comparison['net_posting_change']}),flush=True)

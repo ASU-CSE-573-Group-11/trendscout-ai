@@ -34,7 +34,7 @@ def read_rows(path):
 
 
 def write_json(path,value):
-    path.write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
+    path.write_bytes((json.dumps(value,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
 
 
 def prepare(directory):
@@ -45,7 +45,7 @@ def prepare(directory):
     entities=read_rows(work/KINDS[0]);relations=read_rows(work/KINDS[1]);qrels=read_rows(work/KINDS[2])
     if any(r['label'] for r in entities+relations) or any(r['sueda_grade'] for r in qrels):
         raise ValueError('Existing first-review decisions must be preserved')
-    judgments=json.loads((directory/'integration/component-qrels.json').read_text())
+    judgments=json.loads((directory/'integration/component-qrels.json').read_text(encoding="utf-8"))
     by_pair={(r['question_id'],r['record_id']):r for r in judgments['judgments']}
     if len(by_pair)!=len(qrels) or {(r['question_id'],r['record_id']) for r in qrels}!=set(by_pair):
         raise ValueError('Complete unique component judgments required')
@@ -86,7 +86,7 @@ def prepare(directory):
     for name in [*KINDS,'sueda-attestation.json']:
         (audit/('before-'+name)).write_bytes((work/name).read_bytes())
     plan={'method':'single_source_review','prepared_for':'Sueda Sen','authorization_record':'evaluation/submission/team-authorization.json',
-          'snapshot_sha256':json.loads((directory/'manifest.json').read_text())['snapshot_sha256'],
+          'snapshot_sha256':json.loads((directory/'manifest.json').read_text(encoding="utf-8"))['snapshot_sha256'],
           'component_qrels_sha256':sha(directory/'integration/component-qrels.json'),
           'decisions':LABELS,'files':plans,
           'other_reviewer_sha256':{name:sha(work/name) for name in ['mehmet-entities.csv','mehmet-relations.csv','mehmet-attestation.json']}}
@@ -96,7 +96,7 @@ def prepare(directory):
 
 def apply(directory):
     audit=directory/'sueda-source-review';work=directory/'workbooks'
-    plan=json.loads((audit/'decision-plan.json').read_text())
+    plan=json.loads((audit/'decision-plan.json').read_text(encoding="utf-8"))
     for item in plan['files']:
         if sha(work/item['file'])!=item['original_sha256']:
             raise ValueError('Workbook changed after staging')
@@ -134,10 +134,10 @@ def apply(directory):
 
 def verify(directory):
     audit=directory/'sueda-source-review';work=directory/'workbooks'
-    summary=json.loads((audit/'summary.json').read_text())
-    plan=json.loads((audit/'decision-plan.json').read_text())
+    summary=json.loads((audit/'summary.json').read_text(encoding="utf-8"))
+    plan=json.loads((audit/'decision-plan.json').read_text(encoding="utf-8"))
     source_records={r['record_id']:r for r in frozen_records(directory)}
-    if plan['snapshot_sha256']!=json.loads((directory/'manifest.json').read_text())['snapshot_sha256'] or sha(directory/'integration/component-qrels.json')!=plan['component_qrels_sha256']:
+    if plan['snapshot_sha256']!=json.loads((directory/'manifest.json').read_text(encoding="utf-8"))['snapshot_sha256'] or sha(directory/'integration/component-qrels.json')!=plan['component_qrels_sha256']:
         raise ValueError('First-review frozen inputs changed')
     for name,digest in summary['files'].items():
         if sha(work/name)!=digest:

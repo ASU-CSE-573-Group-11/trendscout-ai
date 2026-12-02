@@ -113,7 +113,7 @@ class Meta(HTMLParser):
 class Store:
     def __init__(self,root,directory):self.root=root;self.directory=directory;self.inputs={}
     def read(self,path):
-        path=path.resolve();self.inputs[str(path.relative_to(self.root))]=sha(path);return path.read_text()
+        path=path.resolve();self.inputs[path.relative_to(self.root).as_posix()]=sha(path);return path.read_text(encoding="utf-8")
     def load(self,path):return json.loads(self.read(path))
     def catalog(self,name):
         result=self.load(self.directory/name)
@@ -128,7 +128,7 @@ class Store:
         if status is not None and status!=200:raise ValueError('A failed HTTP retrieval is not a listing observation')
         p=self.directory/source['file'];text=self.read(p)
         if sha(p)!=source['sha256']:raise ValueError('Retained source changed')
-        return text,str(p.relative_to(self.root))
+        return text,p.relative_to(self.root).as_posix()
 
 
 def build(root=ROOT):
@@ -175,14 +175,14 @@ def build(root=ROOT):
     # Chroma: whole native list, category totals checked at every retained time.
     browser=root/'evaluation/browser-observations/chroma-2026-11-21';bm=s.load(browser/'manifest.json');html=s.read(browser/'rendered.html')
     if sha(browser/'rendered.html')!=bm['sha256']:raise ValueError('Current Chroma DOM changed')
-    snapshot('chroma','complete_official_career_list',bm,parse_chroma(html),str((browser/'rendered.html').relative_to(root)))
+    snapshot('chroma','complete_official_career_list',bm,parse_chroma(html),(browser/'rendered.html').relative_to(root).as_posix())
     original_search=s.load(root/'evaluation/cohort-history-followup/archive-search.json')
     for stamp in ['20261003182939','20261102064608']:
         d=root/'evaluation/browser-archives'/('chroma-'+stamp);m=s.load(d/'manifest.json');body=s.read(d/m['file'])
         if m['status']!='archive_clock_verified' or m.get('scripts_disabled') is not True or sha(d/m['file'])!=m['sha256']:raise ValueError('Historical browser payload not verified')
         if not any(c['timestamp']==stamp and c['original']==m['original_url'] for row in original_search if row['company_id']=='chroma' for c in row['captures']):raise ValueError('Chroma capture absent from retained CDX')
         if validate_capture(stamp,{'Memento-Datetime':m['memento_datetime']},m['response_url'])!=m['snapshot_at']:raise ValueError('Chroma archive clock changed')
-        snapshot('chroma','complete_official_career_list',m,parse_chroma(body),str((d/m['file']).relative_to(root)),True)
+        snapshot('chroma','complete_official_career_list',m,parse_chroma(body),(d/m['file']).relative_to(root).as_posix(),True)
     # Directory channels: explicit zero means zero listings here, not zero company hiring.
     for cid,company,domain in [('continue','Continue','continue.dev'),('replicate','Replicate','replicate.com')]:
         src=next(x for x in discovery if x['source_id']=='continue-yc') if cid=='continue' else next(x for x in replicate_discovery if x['source_id']=='replicate-yc')
@@ -307,8 +307,8 @@ def build(root=ROOT):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();r=build();out=DIRECTORY/'review.json'
     if a.check:
-        if json.loads(out.read_text())!=r:raise SystemExit('Remaining-company review differs from frozen inputs.')
-    else:out.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n')
+        if json.loads(out.read_text(encoding="utf-8"))!=r:raise SystemExit('Remaining-company review differs from frozen inputs.')
+    else:out.write_bytes((json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'summary':r['summary'],'comparisons':[{k:v for k,v in c.items() if k not in ['newly_observed','no_longer_observed','retained']} for c in r['comparisons']]},indent=2))
 
 

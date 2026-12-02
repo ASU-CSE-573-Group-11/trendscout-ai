@@ -50,12 +50,12 @@ def sha(p):
 
 
 def build(directory=DIRECTORY):
-    discovery=json.loads((directory/'discovery.json').read_text())
-    searches=json.loads((directory/'archive-search.json').read_text())
-    captures=json.loads((directory/'archive-captures.json').read_text())
+    discovery=json.loads((directory/'discovery.json').read_text(encoding="utf-8"))
+    searches=json.loads((directory/'archive-search.json').read_text(encoding="utf-8"))
+    captures=json.loads((directory/'archive-captures.json').read_text(encoding="utf-8"))
     inputs={n:sha(directory/n) for n in ['discovery.json','archive-search.json','archive-captures.json']}
     baseline_path=directory.parent/'cohort-job-history/manifest.json'
-    baseline=json.loads(baseline_path.read_text())
+    baseline=json.loads(baseline_path.read_text(encoding="utf-8"))
     prior_history={c['company_id'] for c in baseline['companies'] if c['historical_in_window']}
     inputs['../cohort-job-history/manifest.json']=sha(baseline_path)
     snapshots=[]; unavailable=[]
@@ -85,7 +85,7 @@ def build(directory=DIRECTORY):
         u=urlsplit(url)
         if u.hostname not in {'www.llamaindex.ai','llamaindex.ai'} or u.path.rstrip('/')!='/careers' or u.query:
             raise ValueError('Not the complete official career landing page')
-        rows=parse_roles(cid,(directory/source['file']).read_text())
+        rows=parse_roles(cid,(directory/source['file']).read_text(encoding="utf-8"))
         snapshots.append(dict(company_id=cid,snapshot_at=snapshot_at,observed_at=source['observed_at'],
             source_file=source['file'],source_sha256=source['sha256'],archived=archived,
             capture_url=source.get('response_url'),specific_roles=sum(r['listing_type']=='specific_role' for r in rows),
@@ -109,10 +109,10 @@ def build(directory=DIRECTORY):
     current_render_crosscheck=None
     browser=directory.parent/'browser-observations/llamaindex-2026-11-21'
     if (browser/'manifest.json').exists():
-        bm=json.loads((browser/'manifest.json').read_text())
+        bm=json.loads((browser/'manifest.json').read_text(encoding="utf-8"))
         if sha(browser/'rendered.html')!=bm['sha256']:
             raise ValueError('Browser observation checksum mismatch')
-        rendered=parse_roles('llamaindex',(browser/'rendered.html').read_text())
+        rendered=parse_roles('llamaindex',(browser/'rendered.html').read_text(encoding="utf-8"))
         latest=max(groups['llamaindex'],key=lambda s:s['snapshot_at'])
         if rendered!=latest['listings']:
             raise ValueError('Current rendered list differs from current raw source; preserve separate snapshots and review.')
@@ -136,8 +136,8 @@ def build(directory=DIRECTORY):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();r=build();out=DIRECTORY/'review.json'
     if a.check:
-        if json.loads(out.read_text())!=r:raise SystemExit('Career review changed; rebuild.')
-    else:out.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n')
+        if json.loads(out.read_text(encoding="utf-8"))!=r:raise SystemExit('Career review changed; rebuild.')
+    else:out.write_bytes((json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'summary':r['summary'],'comparisons':r['comparisons']},indent=2))
 
 
