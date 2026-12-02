@@ -11,7 +11,7 @@
     "evaluation/cohort-ats-history/arize-captures.json": "a84b684fb25cd90d1375c5e2b430fcf983f7b9adac1264b647a6a136ac68e635",
     "evaluation/cohort-job-history/manifest.json": "f09800666d0192c2a05c1c91343554df98d0b51e55e9cbcf44e607acc88a2517",
     "evaluation/cohort-history-followup/review.json": "ad8c5fa5b7d3d2fed0d674954ec52b7a326663e40692ad8d8aa15ffd7e29cce2",
-    "data/registry/cohort.json": "58c541d499cdd480d1b7c40a2915cef032a3f8aaa816dac4e2e86b57d821fe47",
+    "data/registry/cohort.json": "ff52cd12890bcd8fdabd105fd7ffc353fec8fbbab3f8bf9f251f1d9462c190d5",
     "evaluation/cohort-source-audit/board-audit.json": "633a97cb4955f49840d8dbe00b6aeb74e70523e4f73176ebbf923482ef8456de",
     "evaluation/browser-observations/weaviate-2026-11-21/manifest.json": "97e640b888f3332ab6010eee048314b487694a25b532e800c3d405198d415fdf",
     "evaluation/browser-observations/weaviate-2026-11-21/rendered.html": "f6a8dc82aa51515982bd9cb1974ba0ce2f0780e542492e22716756f0e2b65ce9",
