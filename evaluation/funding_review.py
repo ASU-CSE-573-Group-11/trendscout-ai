@@ -40,11 +40,11 @@ def build(root=ROOT):
  funding_path='evaluation/mixed/records.jsonl'
  github_path='evaluation/cohort-history-v2/records.jsonl'
  jobs_paths=['evaluation/cohort-job-history/records.jsonl','evaluation/cohort-archive-followup/job-records.jsonl']
- funding=[r for r in map(json.loads,(root/funding_path).read_text().splitlines()) if r['source_type']=='funding']
- github=list(map(json.loads,(root/github_path).read_text().splitlines()))
+ funding=[r for r in map(json.loads,(root/funding_path).read_text(encoding="utf-8").splitlines()) if r['source_type']=='funding']
+ github=list(map(json.loads,(root/github_path).read_text(encoding="utf-8").splitlines()))
  jobs=[]
  for p in jobs_paths:
-  jobs.extend(map(json.loads,(root/p).read_text().splitlines()))
+  jobs.extend(map(json.loads,(root/p).read_text(encoding="utf-8").splitlines()))
  inputs=[funding_path,github_path]+jobs_paths
  rows=[]
  if {r['company_id'] for r in funding} != set(DECISIONS):
@@ -82,10 +82,10 @@ def build(root=ROOT):
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();r=build();out=ROOT/OUTPUT
  if a.check:
-  if json.loads(out.read_text())!=r:
+  if json.loads(out.read_text(encoding="utf-8"))!=r:
    raise SystemExit('Funding review differs from current frozen inputs.')
  else:
-  out.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n')
+  out.write_bytes((json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
  print(json.dumps(r['summary'],indent=2))
 
 

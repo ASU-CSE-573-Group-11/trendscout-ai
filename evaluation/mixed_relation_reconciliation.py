@@ -39,11 +39,11 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def build(root=ROOT):
     base=root/'evaluation/mixed';packet_path=base/'relation-approval-packet.json'
-    packet=json.loads(packet_path.read_text())
-    candidates=json.loads((base/'candidate-items.json').read_text())['relations']
+    packet=json.loads(packet_path.read_text(encoding="utf-8"))
+    candidates=json.loads((base/'candidate-items.json').read_text(encoding="utf-8"))['relations']
     expected={r['item_id']:r for r in candidates}
     if len(expected)!=len(candidates):raise ValueError('Duplicate frozen candidate identity')
-    records={r['record_id']:r for r in map(json.loads,(base/'records.jsonl').read_text().splitlines())}
+    records={r['record_id']:r for r in map(json.loads,(base/'records.jsonl').read_text(encoding="utf-8").splitlines())}
     reviewers={}
     for who in ['sueda','mehmet']:
         rows=packet['reviewers'][who]['decisions'];by_id={r['item_id']:r for r in rows}
@@ -80,7 +80,7 @@ def build(root=ROOT):
     degenerate=len(set(left.values())|set(right.values()))==1
     kappa=None if degenerate else cohen_kappa(left,right)[0]
     signoff_path=base/'relation-reconciliation-signoff.json'
-    signoff=json.loads(signoff_path.read_text()) if signoff_path.exists() else None
+    signoff=json.loads(signoff_path.read_text(encoding="utf-8")) if signoff_path.exists() else None
     if signoff is not None:
         if signoff.get('independent_annotation_claimed') is True or signoff.get('kappa_eligible') is True:
             raise ValueError('Reconciliation signoff cannot claim independent annotation or kappa eligibility')
@@ -100,14 +100,14 @@ def build(root=ROOT):
                 'disagreement_resolution_label_counts':dict(Counter(r['source_review_final_label'] for r in decisions if r['reviewers_disagreed'])),
                 'agreed_labels_flagged_by_source_review':len(agreed_flags),'all_source_review_label_counts':dict(Counter(r['source_review_final_label'] for r in decisions))},
             'disagreement_ids':disagreements,'agreed_label_quality_flag_ids':agreed_flags,'decisions':decisions,
-            'input_sha256':{str(p.relative_to(root)):sha(p) for p in inputs}}
+            'input_sha256':{p.relative_to(root).as_posix():sha(p) for p in inputs}}
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();result=build();out=ROOT/OUTPUT
     if a.check:
-        if json.loads(out.read_text())!=result:raise SystemExit('Reconciliation differs from current source inputs; rebuild and review.')
-    else:out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+        if json.loads(out.read_text(encoding="utf-8"))!=result:raise SystemExit('Reconciliation differs from current source inputs; rebuild and review.')
+    else:out.write_bytes((json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'summary':result['summary'],'pre_reconciliation_agreement':result['pre_reconciliation_agreement']},indent=2))
 
 

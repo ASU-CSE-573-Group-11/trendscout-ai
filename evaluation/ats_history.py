@@ -79,8 +79,8 @@ class Frames(HTMLParser):
 def build(directory=DIRECTORY):
     root=directory.parents[1];inputs={}
     def load(path):
-        inputs[str(path.relative_to(root))]=sha(path)
-        return json.loads(path.read_text())
+        inputs[path.relative_to(root).as_posix()]=sha(path)
+        return json.loads(path.read_text(encoding="utf-8"))
     discovery=load(directory/'discovery.json');captures=load(directory/'captures.json')
     extra=load(directory/'weaviate-discovery.json');captures+=load(directory/'weaviate-captures.json')
     alternate_search=load(directory/'remaining-board-search.json');captures+=load(directory/'alternate-captures.json')
@@ -91,24 +91,24 @@ def build(directory=DIRECTORY):
     board_audit=load(root/'evaluation/cohort-source-audit/board-audit.json')
     # The new board link is observed inside an official-company page's iframe.
     browser=root/'evaluation/browser-observations/weaviate-2026-11-21'
-    bm=load(browser/'manifest.json');dom=browser/'rendered.html';inputs[str(dom.relative_to(root))]=sha(dom)
+    bm=load(browser/'manifest.json');dom=browser/'rendered.html';inputs[dom.relative_to(root).as_posix()]=sha(dom)
     if sha(dom)!=bm['sha256'] or bm['company_id']!='weaviate' or urlsplit(bm['response_url']).hostname!='weaviate.io':
         raise ValueError('Weaviate official browser source mismatch')
-    frames=Frames();frames.feed(dom.read_text())
+    frames=Frames();frames.feed(dom.read_text(encoding="utf-8"))
     if not any(urlsplit(u).hostname=='jobs.ashbyhq.com' and urlsplit(u).path.rstrip('/')=='/weaviate' for u in frames.urls):
         raise ValueError('Weaviate official iframe mapping missing')
     arize_check=load(directory/'arize-candidate-check.json')
     arize_page=root/'evaluation/cohort-history-followup/sources/arize-careers.html'
-    inputs[str(arize_page.relative_to(root))]=sha(arize_page)
-    match=re.search(r'jobs:\s*',arize_page.read_text())
-    official,_=json.JSONDecoder().raw_decode(arize_page.read_text()[match.end():])
+    inputs[arize_page.relative_to(root).as_posix()]=sha(arize_page)
+    match=re.search(r'jobs:\s*',arize_page.read_text(encoding="utf-8"))
+    official,_=json.JSONDecoder().raw_decode(arize_page.read_text(encoding="utf-8")[match.end():])
     arize_api=load(directory/arize_check['file'])
     if sha(directory/arize_check['file'])!=arize_check['sha256'] or {str(j['id']) for j in official}!={str(j['id']) for j in arize_api['jobs']}:
         raise ValueError('Arize API does not match official career-page job identities')
     sources=discovery+extra+alternate_search+arize_search
     for source in sources:
         if source.get('file'):
-            p=directory/source['file'];inputs[str(p.relative_to(root))]=sha(p)
+            p=directory/source['file'];inputs[p.relative_to(root).as_posix()]=sha(p)
             if sha(p)!=source['sha256']:raise ValueError('ATS discovery checksum mismatch')
     snapshots=[]
     for source in captures:
@@ -126,10 +126,10 @@ def build(directory=DIRECTORY):
         if not source.get('capture_verified') or when.strftime('%Y%m%d%H%M%S')!=ts or when.isoformat().replace('+00:00','Z')!=source['snapshot_at']:
             raise ValueError('ATS archive clock mismatch')
         if not '20251101000000'<=ts<='20261121235959':raise ValueError('Outside study window')
-        path=directory/source['file'];inputs[str(path.relative_to(root))]=sha(path)
+        path=directory/source['file'];inputs[path.relative_to(root).as_posix()]=sha(path)
         if sha(path)!=source['sha256']:raise ValueError('ATS archived HTML checksum mismatch')
-        rows=parse_greenhouse(path.read_text(),slug) if greenhouse else parse_board(path.read_text(),name)
-        snapshots.append(dict(company_id=cid,source_url=source['response_url'],source_file=str(path.relative_to(root)),
+        rows=parse_greenhouse(path.read_text(encoding="utf-8"),slug) if greenhouse else parse_board(path.read_text(encoding="utf-8"),name)
+        snapshots.append(dict(company_id=cid,source_url=source['response_url'],source_file=path.relative_to(root).as_posix(),
             source_sha256=sha(path),snapshot_at=source['snapshot_at'],observed_at=source['observed_at'],
             population='Public listed posting IDs on the attributable complete board, including all displayed categories.',archived=True,listings=rows))
     # Compare to the already frozen complete API populations, not web search counts.
@@ -149,7 +149,7 @@ def build(directory=DIRECTORY):
         payload=load(path)
         if not isinstance(payload.get('jobs'),list):raise ValueError('Missing current complete API job list')
         rows=listing_rows(payload['jobs'])
-        snapshots.append(dict(company_id=cid,source_url=url,source_file=str(path.relative_to(root)),source_sha256=sha(path),
+        snapshots.append(dict(company_id=cid,source_url=url,source_file=path.relative_to(root).as_posix(),source_sha256=sha(path),
             snapshot_at=now,observed_at=now,population='Public listed posting IDs on the attributable complete board, including all displayed categories.',archived=False,listings=rows))
     comparisons=[]
     for prior in snapshots:
@@ -175,8 +175,8 @@ def build(directory=DIRECTORY):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();r=build();out=DIRECTORY/'review.json'
     if a.check:
-        if json.loads(out.read_text())!=r:raise SystemExit('ATS review differs; rebuild and review.')
-    else:out.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n')
+        if json.loads(out.read_text(encoding="utf-8"))!=r:raise SystemExit('ATS review differs; rebuild and review.')
+    else:out.write_bytes((json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'summary':r['summary'],'comparisons':[{k:v for k,v in c.items() if k not in ['newly_observed','no_longer_observed','retained']} for c in r['comparisons']]},indent=2))
 
 

@@ -47,8 +47,8 @@ def build(root=ROOT):
     results={};inputs={}
     for round_name in ['real','mixed']:
         base=root/'evaluation'/round_name;p=base/'workbooks/sueda-entities.csv'
-        rows=list(csv.DictReader(p.open()));guide=json.loads((base/'guidelines.json').read_text());candidates=json.loads((base/'candidate-items.json').read_text())['entities']
-        by_id={c['item_id']:c for c in candidates};docs={r['record_id']:r for r in map(json.loads,(base/'records.jsonl').read_text().splitlines())}
+        rows=list(csv.DictReader(p.open()));guide=json.loads((base/'guidelines.json').read_text(encoding="utf-8"));candidates=json.loads((base/'candidate-items.json').read_text(encoding="utf-8"))['entities']
+        by_id={c['item_id']:c for c in candidates};docs={r['record_id']:r for r in map(json.loads,(base/'records.jsonl').read_text(encoding="utf-8").splitlines())}
         if len({r['item_id'] for r in rows})!=len(rows) or {r['item_id'] for r in rows}!=set(by_id):raise ValueError('Entity candidate identity mismatch')
         final=[];corrections=[]
         for row in rows:
@@ -69,7 +69,7 @@ def build(root=ROOT):
             'source_review_positive_labels':sum(r['source_review_final_label']!='NONE' for r in final),
             'source_review_label_counts':dict(Counter(r['source_review_final_label'] for r in final)),
             'recommended_corrections':len(corrections),'corrections':corrections,'source_review_labels':final}
-        for path in [p,base/'guidelines.json',base/'candidate-items.json',base/'records.jsonl']:inputs[str(path.relative_to(root))]=sha(path)
+        for path in [p,base/'guidelines.json',base/'candidate-items.json',base/'records.jsonl']:inputs[path.relative_to(root).as_posix()]=sha(path)
     inputs['evaluation/entity_source_check.py']=sha(root/'evaluation/entity_source_check.py')
     return {'method':'Source-assisted validation and documented context corrections; original worksheets and personal judgments are preserved.',
         'scope':'Formal ID, allowed-label and source-span checks cover both seed pools. Semantic corrections concern identified release-note heading, fragment, lifecycle and imperative errors; other stored labels are carried forward, not independently re-annotated.',
@@ -79,8 +79,8 @@ def build(root=ROOT):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');a=p.parse_args();r=build();out=ROOT/OUTPUT
     if a.check:
-        if json.loads(out.read_text())!=r:raise SystemExit('Entity source check differs from current inputs.')
-    else:out.write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\n')
+        if json.loads(out.read_text(encoding="utf-8"))!=r:raise SystemExit('Entity source check differs from current inputs.')
+    else:out.write_bytes((json.dumps(r,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({k:{n:v for n,v in r['rounds'][k].items() if n not in ['corrections','source_review_labels']} for k in r['rounds']},indent=2))
 
 

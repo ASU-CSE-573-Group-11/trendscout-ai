@@ -149,6 +149,6 @@ if __name__=='__main__':
     parser.add_argument('--directory',type=Path,default=ROOT/'evaluation/real')
     args=parser.parse_args()
     summary=summarize(args.directory)
-    (args.directory/'pilot-session/response-summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False)+'\n')
+    (args.directory/'pilot-session/response-summary.json').write_bytes((json.dumps(summary,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'submitted':summary['submitted_tasks'],'planned':summary['planned_tasks'],
         'remaining':summary['remaining_tasks'],'measurements':summary['observed_measurements']},indent=2))

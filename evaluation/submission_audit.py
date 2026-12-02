@@ -30,7 +30,7 @@ def git(*args):
 def dependency_inventory(root):
     inventory=[]
     for filename in ['requirements.txt','requirements-collectors.txt','requirements-interface.txt']:
-        for line in (root/filename).read_text().splitlines():
+        for line in (root/filename).read_text(encoding="utf-8").splitlines():
             requirement=line.split('#',1)[0].strip()
             if not requirement:continue
             name=re.split(r'[\[<>=!~ ]',requirement)[0]
@@ -173,10 +173,10 @@ def build(root=ROOT, destination=None):
                   and '__pycache__' not in p.parts and '.pytest_cache' not in p.parts and p.suffix not in {'.pyc','.pem','.key'}]
     paths += [root/name for name in ['README.md','pyproject.toml','requirements.txt','requirements-collectors.txt',
                                     'requirements-interface.txt','docker-compose.yml','.gitignore','.env.example']]
-    files={str(p.relative_to(root)):sha(p) for p in sorted(set(paths))}
+    files={p.relative_to(root).as_posix():sha(p) for p in sorted(set(paths))}
     with zipfile.ZipFile(destination,'x',compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(set(paths)):
-            archive.write(path,str(path.relative_to(root)))
+            archive.write(path,path.relative_to(root).as_posix())
         archive.writestr('REVIEW-MANIFEST.json',json.dumps({'status':status,'files':files},indent=2))
     with zipfile.ZipFile(destination) as archive:
         if archive.testzip() is not None:raise ValueError('archive integrity failure')

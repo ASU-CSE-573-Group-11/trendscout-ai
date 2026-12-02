@@ -11,7 +11,7 @@ def validate(directory,candidates,records,workbook_rows):
     manifest_path=directory/'sueda-review/relation-extension/manifest.json'
     extra={}
     if manifest_path.exists():
-        manifest=json.loads(manifest_path.read_text())
+        manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
         if manifest['base_common_candidate_items_sha256']!=sha(directory/'candidate-items.json') or manifest['source_records_sha256']!=sha(directory/'records.jsonl'):
             raise ValueError('Supplemental relation source binding changed')
         if manifest['workbook_sha256']!=sha(directory/'workbooks/sueda-relations.csv'):
