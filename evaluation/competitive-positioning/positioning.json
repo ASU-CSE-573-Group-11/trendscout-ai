@@ -3163,10 +3163,10 @@
   ],
   "input_sha256": {
     "data/registry/cohort.json": "ff52cd12890bcd8fdabd105fd7ffc353fec8fbbab3f8bf9f251f1d9462c190d5",
-    "evaluation/cohort-ats-history/review.json": "b2437b30bd87fad25a5b24f16840d8c7e5d653040810a1d43b2dbc26d4cb7018",
+    "evaluation/cohort-ats-history/review.json": "369679215caf332a410257d41378c62b0704ff4e4e592c81f683fa8cefc01461",
     "evaluation/cohort-history-followup/review.json": "ad8c5fa5b7d3d2fed0d674954ec52b7a326663e40692ad8d8aa15ffd7e29cce2",
     "evaluation/cohort-history-v2/signals/series.json": "b6a1be20620b9dc2aa117e6bb8f1e21e70b5d58d7f400f13f404238bc2c77220",
-    "evaluation/remaining-history-discovery/review.json": "f9dbf58e30a93a82895983a1b4dd30cdeeb0b8f7ce2650346f49519d67a80db2",
+    "evaluation/remaining-history-discovery/review.json": "a6d7477f8cd1f59365c6d0c6544d693917eda01ad9dee82614c0ea7091c0fe9f",
     "evaluation/sueda-delivery-corpus/study-records.jsonl": "9e71ef61c9c0887ff75c1003e02b480319badb1f02f6325f2e63f387bb6ed563",
     "evaluation/sueda-evidence-extension/public-voice-records.jsonl": "8e04512445d59a416181ac482a6d1f3b66b553529bb0b6acfd0a950a86817639"
   },
