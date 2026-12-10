@@ -86,10 +86,10 @@ def collect(out, audit):
         raise ValueError('Refusing to overwrite job history')
     out.mkdir(parents=True)
     (out/'sources').mkdir()
-    cohort=json.loads((ROOT/'data/registry/cohort.json').read_text())
-    (out/'cohort.json').write_text(json.dumps(cohort,indent=2)+'\n')
+    cohort=json.loads((ROOT/'data/registry/cohort.json').read_text(encoding="utf-8"))
+    (out/'cohort.json').write_bytes((json.dumps(cohort,indent=2)+'\n').encode('utf-8'))
     companies={c['company_id']:c for c in cohort['companies'] if c['status']=='included'}
-    audit_data=json.loads((audit/'board-audit.json').read_text())
+    audit_data=json.loads((audit/'board-audit.json').read_text(encoding="utf-8"))
     records,coverage,raws=[],[],[]
     for company_entry in audit_data['companies']:
         cid=company_entry['company_id'];company=companies[cid]
@@ -107,7 +107,7 @@ def collect(out, audit):
             name=f'sources/{cid}-{index}-current.json'
             (out/name).write_bytes(source_path.read_bytes())
             now=board['checked_at']
-            current=normalize(json.loads(source_path.read_text()),company,board,board['api_url'],now,now)
+            current=normalize(json.loads(source_path.read_text(encoding="utf-8")),company,board,board['api_url'],now,now)
             records.extend(current)
             raws.append({'file':name,'sha256':sha(out/name),'source_url':board['api_url']})
             b['observations'].append({'file':name,'source_url':board['api_url'],'snapshot_at':now,'observed_at':now,'count':len(current)})
@@ -144,25 +144,25 @@ def collect(out, audit):
         print(cid,entry['current_listed'],entry['historical_in_window'],flush=True)
     if set(companies)!={c['company_id'] for c in coverage}:
         raise ValueError('Cohort coverage accounting incomplete')
-    (out/'records.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
+    (out/'records.jsonl').write_bytes((''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records)).encode('utf-8'))
     write_trend_bundle(run_trend_pipeline(records),out/'signals')
     manifest={'companies':coverage,'sources':raws,'cohort_sha256':sha(out/'cohort.json'),
         'study_window':{'start':'2025-11-01','end':'2026-11-21'},
-        'audit_directory':str(audit.relative_to(ROOT)),
+        'audit_directory':audit.relative_to(ROOT).as_posix(),
         'audit_sha256':{name:sha(audit/name) for name in ['careers-discovery.json','board-audit.json']},
         'record_count':len(records),
-        'output_sha256':{str(p.relative_to(out)):sha(p) for p in [out/'records.jsonl',*sorted((out/'signals').iterdir())]},
+        'output_sha256':{p.relative_to(out).as_posix():sha(p) for p in [out/'records.jsonl',*sorted((out/'signals').iterdir())]},
         'limits':['A missing board mapping/capture means unknown coverage, not zero postings.',
             'Parent-company boards are not attributed wholesale to a cohort subsidiary.',
             'Publication dates do not establish historical listing stock or completed hires.',
             'Two captured observations do not establish a weekly hiring trajectory.',
             'Official board-link discovery is separate from career-page or corporate-identity verification.']}
-    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (out/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode('utf-8'))
     return replay(out)
 
 
 def replay(out):
-    manifest=json.loads((out/'manifest.json').read_text())
+    manifest=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
     if sha(out/'cohort.json')!=manifest['cohort_sha256']:
         raise ValueError('Job cohort checksum mismatch')
     for source in manifest['sources']:
@@ -175,17 +175,17 @@ def replay(out):
     for name,digest in manifest['audit_sha256'].items():
         if sha(audit/name)!=digest:
             raise ValueError('Job source audit checksum mismatch')
-    discovery=json.loads((audit/'careers-discovery.json').read_text())
+    discovery=json.loads((audit/'careers-discovery.json').read_text(encoding="utf-8"))
     for source in discovery['sources']:
         if source.get('file') and sha(audit/source['file'])!=source['sha256']:
             raise ValueError('Official career-page checksum mismatch')
-    boards=json.loads((audit/'board-audit.json').read_text())
+    boards=json.loads((audit/'board-audit.json').read_text(encoding="utf-8"))
     for c in boards['companies']:
         for b in c['boards']:
             for prefix in ['current','cdx']:
                 if b.get(prefix+'_file') and sha(audit/b[prefix+'_file'])!=b[prefix+'_sha256']:
                     raise ValueError('Board audit source checksum mismatch')
-    companies={c['company_id']:c for c in json.loads((out/'cohort.json').read_text())['companies'] if c['status']=='included'}
+    companies={c['company_id']:c for c in json.loads((out/'cohort.json').read_text(encoding="utf-8"))['companies'] if c['status']=='included'}
     if len(manifest['companies'])!=len(companies) or {c['company_id'] for c in manifest['companies']}!=set(companies):
         raise ValueError('Incomplete job cohort accounting')
     records=[]
@@ -200,7 +200,7 @@ def replay(out):
                     capture=parsedate_to_datetime(observation['memento_datetime']).astimezone(timezone.utc)
                     if capture.strftime('%Y%m%d%H%M%S')!=observation['cdx_timestamp'] or parse_datetime(capture.isoformat())!=observation['snapshot_at']:
                         raise ValueError('Archive capture clock mismatch')
-                rebuilt=normalize(json.loads((out/observation['file']).read_text()),companies[c['company_id']],b,
+                rebuilt=normalize(json.loads((out/observation['file']).read_text(encoding="utf-8")),companies[c['company_id']],b,
                     observation['source_url'],observation['observed_at'],observation['snapshot_at'],observation.get('archive_capture'))
                 if len(rebuilt)!=observation['count']:
                     raise ValueError('Job observation count mismatch')
@@ -209,15 +209,15 @@ def replay(out):
                 if [comparison(prior,observations[0]) for prior in observations[1:]]!=[
                     {k:v for k,v in comp.items() if k not in {'baseline_at','latest_at'}} for comp in b['comparisons']]:
                     raise ValueError('Job comparison mismatch')
-    stored=[json.loads(line) for line in (out/'records.jsonl').read_text().splitlines()]
+    stored=[json.loads(line) for line in (out/'records.jsonl').read_text(encoding="utf-8").splitlines()]
     if records!=stored or len(records)!=manifest['record_count'] or validate_records(records):
         raise ValueError('Job history replay mismatch')
     run=run_trend_pipeline(records)
-    if [s.as_dict() for s in run.bundle.series]!=json.loads((out/'signals/series.json').read_text()):
+    if [s.as_dict() for s in run.bundle.series]!=json.loads((out/'signals/series.json').read_text(encoding="utf-8")):
         raise ValueError('Job feature replay mismatch')
-    if run.coverage!=json.loads((out/'signals/coverage.json').read_text()):
+    if run.coverage!=json.loads((out/'signals/coverage.json').read_text(encoding="utf-8")):
         raise ValueError('Job signal coverage mismatch')
-    if to_payload(run.signals)!=[json.loads(line) for line in (out/'signals/trend_signals.jsonl').read_text().splitlines()]:
+    if to_payload(run.signals)!=[json.loads(line) for line in (out/'signals/trend_signals.jsonl').read_text(encoding="utf-8").splitlines()]:
         raise ValueError('Job scored signal replay mismatch')
     return {'status':'offline_replay_verified','companies_requested':len(companies),
         'current_boards':sum(c['current_listed'] is not None for c in manifest['companies']),

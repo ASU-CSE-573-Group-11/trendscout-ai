@@ -157,7 +157,7 @@ def run_demo(
     offline = summarize(payload)
     result: dict[str, Any] = {
         "status": "offline_demo_complete",
-        "graph": str(graph_path.relative_to(ROOT)),
+        "graph": graph_path.relative_to(ROOT).as_posix(),
         "graph_sha256": _sha(graph_path),
         "offline": offline,
         "live": None,

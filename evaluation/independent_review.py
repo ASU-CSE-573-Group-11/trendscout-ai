@@ -23,9 +23,9 @@ def context(round_name,root=ROOT):
     if round_name not in {'real','mixed'}:raise ValueError('Unknown frozen round')
     base=root/'evaluation'/round_name
     pool='sueda-review/candidate-review-v2/candidates.json' if round_name=='real' and (base/'sueda-review/candidate-review-v2/candidates.json').exists() else 'candidate-items.json'
-    candidates=json.loads((base/pool).read_text())
-    records={r['record_id']:r for r in (json.loads(line) for line in (base/'records.jsonl').read_text().splitlines() if line.strip())}
-    guide=json.loads((base/'guidelines.json').read_text())
+    candidates=json.loads((base/pool).read_text(encoding="utf-8"))
+    records={r['record_id']:r for r in (json.loads(line) for line in (base/'records.jsonl').read_text(encoding="utf-8").splitlines() if line.strip())}
+    guide=json.loads((base/'guidelines.json').read_text(encoding="utf-8"))
     binding={n:fingerprint(base/n) for n in ['manifest.json',pool,'records.jsonl','guidelines.json']}
     return base,candidates,records,guide,binding
 
@@ -38,7 +38,7 @@ def path_for(root,round_name,reviewer):
 def load_review(root,round_name,reviewer,binding):
     p=path_for(root,round_name,reviewer)
     if not p.exists():return {'reviewer':reviewer,'round':round_name,'source_sha256':binding,'decisions':{'entities':{},'relations':{}}}
-    data=json.loads(p.read_text())
+    data=json.loads(p.read_text(encoding="utf-8"))
     if data.get('method')!='direct_source_decisions_with_reviewer_self_reported_independence':
         raise ValueError('Direct review store contains non-independent assisted records; preserve and reconcile before collecting personal decisions')
     if data['source_sha256']!=binding:raise ValueError('Frozen source changed; review requires reconciliation')
@@ -78,7 +78,7 @@ def record(payload,root=ROOT):
         data['updated_at']=utc_now()
         data['complete']=all(len(data['decisions'][k])==len(items[k]) for k in ['entities','relations'])
         p=path_for(root,round_name,reviewer);p.parent.mkdir(parents=True,exist_ok=True)
-        temp=p.with_suffix('.tmp');temp.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n');temp.replace(p)
+        temp=p.with_suffix('.tmp');temp.write_bytes((json.dumps(data,indent=2,ensure_ascii=False)+'\n').encode('utf-8'));temp.replace(p)
     return {'saved':True,'complete':data['complete']}
 
 
@@ -110,7 +110,7 @@ def status(round_name,root=ROOT):
         reviewers[name]={kind:{'recorded':len(data['decisions'][kind]),'required':len(items[kind])} for kind in ['entities','relations']}
     complete=all(x['recorded']==x['required'] for r in reviewers.values() for x in r.values())
     result=agreement(round_name,root) if complete else None
-    assisted=[str(p.relative_to(root)) for p in (root/'evaluation/independent-review'/round_name).glob('*.json')]
+    assisted=[p.relative_to(root).as_posix() for p in (root/'evaluation/independent-review'/round_name).glob('*.json')]
     return {'assisted_records_preserved_outside_direct_store':assisted,'candidate_source_files':list(binding),'status':'complete_for_pairwise_agreement' if result else 'requires_personal_decisions',
             'reviewers':reviewers,'pairwise_agreement':result,
             'scope':'Direct source decisions, independence self-reported; assisted worksheets and source supplements are separate.'}

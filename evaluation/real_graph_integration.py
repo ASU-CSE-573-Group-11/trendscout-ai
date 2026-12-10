@@ -27,7 +27,7 @@ def _sha(path: Path) -> str:
 def _read_inputs(directory: Path) -> tuple[list[dict], list[dict[str, str]]]:
     records_path = directory / "records.jsonl"
     entities_path = directory / "workbooks" / "sueda-entities.csv"
-    records = [json.loads(line) for line in records_path.read_text().splitlines() if line.strip()]
+    records = [json.loads(line) for line in records_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     with entities_path.open(newline="", encoding="utf-8") as handle:
         entities = list(csv.DictReader(handle))
     return records, entities
@@ -44,7 +44,7 @@ def artifacts(directory: Path = DEFAULT_DIRECTORY) -> tuple[dict, str, str, dict
     relations = Counter(edge["type"] for edge in payload["edges"])
     summary = {
         "status": "real_source_graph_integration_complete",
-        "source_snapshot_sha256": json.loads((directory / "manifest.json").read_text())[
+        "source_snapshot_sha256": json.loads((directory / "manifest.json").read_text(encoding="utf-8"))[
             "snapshot_sha256"
         ],
         "inputs": {
@@ -89,23 +89,23 @@ def write_output(directory: Path, output: Path, *, replace: bool = False) -> Non
             raise ValueError(f"refusing to replace unexpected output contents: {sorted(existing)}")
     payload, turtle, report, summary = artifacts(directory)
     output.mkdir(parents=True, exist_ok=replace)
-    (output / "graph.json").write_text(json.dumps(payload, indent=2) + "\n")
-    (output / "records.ttl").write_text(turtle.rstrip() + "\n")
-    (output / "shacl-report.txt").write_text(report)
-    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (output / "graph.json").write_bytes((json.dumps(payload, indent=2) + "\n").encode('utf-8'))
+    (output / "records.ttl").write_bytes((turtle.rstrip() + "\n").encode('utf-8'))
+    (output / "shacl-report.txt").write_bytes((report).encode('utf-8'))
+    (output / "summary.json").write_bytes((json.dumps(summary, indent=2) + "\n").encode('utf-8'))
 
 
 def check_output(directory: Path, output: Path) -> None:
     payload, _, report, summary = artifacts(directory)
-    if json.loads((output / "graph.json").read_text()) != payload:
+    if json.loads((output / "graph.json").read_text(encoding="utf-8")) != payload:
         raise ValueError("graph.json is stale")
-    if json.loads((output / "summary.json").read_text()) != summary:
+    if json.loads((output / "summary.json").read_text(encoding="utf-8")) != summary:
         raise ValueError("summary.json is stale")
     generated = graph_payload_to_rdf(payload)
     stored_turtle = Graph().parse(output / "records.ttl", format="turtle")
     if not isomorphic(stored_turtle, generated):
         raise ValueError("stored Turtle is not isomorphic to graph.json")
-    if (output / "shacl-report.txt").read_text() != report:
+    if (output / "shacl-report.txt").read_text(encoding="utf-8") != report:
         raise ValueError("SHACL report is stale")
 
 

@@ -26,7 +26,7 @@ def validate_capture(timestamp,headers,response_url):
 
 def capture(company_id,original_url,timestamp,out,timeout=25):
     if not re.fullmatch(r'\d{14}',timestamp):raise ValueError('Exact CDX timestamp required')
-    company=next(c for c in json.loads((ROOT/'data/registry/cohort.json').read_text())['companies'] if c['company_id']==company_id)
+    company=next(c for c in json.loads((ROOT/'data/registry/cohort.json').read_text(encoding="utf-8"))['companies'] if c['company_id']==company_id)
     validate_url(original_url,company['domain'])
     if out.exists():raise ValueError('Refusing to overwrite an archive retrieval')
     from selenium import webdriver
@@ -59,7 +59,7 @@ def capture(company_id,original_url,timestamp,out,timeout=25):
     except Exception as exc:
         result['error_type']=type(exc).__name__;result['error']=str(exc).splitlines()[0][:450]
     finally:
-        driver.quit();(out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
+        driver.quit();(out/'manifest.json').write_bytes((json.dumps(result,indent=2)+'\n').encode('utf-8'))
     return result
 
 

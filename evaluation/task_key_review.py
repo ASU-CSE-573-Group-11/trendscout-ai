@@ -141,7 +141,7 @@ def make_handler(console):
         def do_GET(self):
             if self.path=='/':self.send_page(console.home());return
             if self.path=='/policy':
-                text=(console.directory/'sueda-review/pilot-evidence-policy.md').read_text()
+                text=(console.directory/'sueda-review/pilot-evidence-policy.md').read_text(encoding="utf-8")
                 self.send_page(page('<h1>Shared evidence policy</h1><pre>'+esc(text)+'</pre>'));return
             if self.path.startswith('/source/'):
                 record=console.records.get(unquote(self.path[len('/source/'):]))

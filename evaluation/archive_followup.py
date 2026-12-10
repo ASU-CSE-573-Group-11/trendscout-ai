@@ -23,17 +23,17 @@ def sha(path):
 
 
 def records(path):
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def collect(out):
     if (out/'job-records.jsonl').exists():
         raise ValueError('Refusing to overwrite archive follow-up observations')
-    m=json.loads((out/'manifest.json').read_text())
+    m=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
     base=ROOT/'evaluation/cohort-job-history'
     replay_jobs(base)
-    baseline=json.loads((base/'manifest.json').read_text())
-    companies={c['company_id']:c for c in json.loads((base/'cohort.json').read_text())['companies']}
+    baseline=json.loads((base/'manifest.json').read_text(encoding="utf-8"))
+    companies={c['company_id']:c for c in json.loads((base/'cohort.json').read_text(encoding="utf-8"))['companies']}
     frozen_capture_times={c['company_id']:{o['snapshot_at'] for b in c['boards'] for o in b['observations']} for c in baseline['companies']}
     observations=[];new=[]
     for source in m['boards']:
@@ -71,19 +71,19 @@ def collect(out):
                 'file':filename,'sha256':sha(out/filename),'source_url':response.url,'original_url':original,
                 'snapshot_at':clock,'observed_at':observed,'archive_capture':archive,
                 'memento_datetime':response.headers['Memento-Datetime'],'count':len(batch)})
-    (out/'job-records.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in new))
+    (out/'job-records.jsonl').write_bytes((''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in new)).encode('utf-8'))
     merged=records(base/'records.jsonl')+new
     write_trend_bundle(run_trend_pipeline(merged),out/'signals')
     m.update(archive_observations=observations,additional_job_observations=len(new),
         baseline_directory='evaluation/cohort-job-history',baseline_manifest_sha256=sha(base/'manifest.json'),
         baseline_records_sha256=sha(base/'records.jsonl'),
-        output_sha256={str(p.relative_to(out)):sha(p) for p in [out/'job-records.jsonl',*sorted((out/'signals').iterdir())]})
-    (out/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+        output_sha256={p.relative_to(out).as_posix():sha(p) for p in [out/'job-records.jsonl',*sorted((out/'signals').iterdir())]})
+    (out/'manifest.json').write_bytes((json.dumps(m,indent=2)+'\n').encode('utf-8'))
     return replay(out)
 
 
 def replay(out):
-    m=json.loads((out/'manifest.json').read_text())
+    m=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
     for source in [*m['boards'],*m['additional_mapping_sources']]:
         if source.get('file') and sha(out/source['file'])!=source['sha256']:
             raise ValueError('Follow-up discovery source checksum mismatch')
@@ -93,7 +93,7 @@ def replay(out):
     base=ROOT/m['baseline_directory']
     if sha(base/'manifest.json')!=m['baseline_manifest_sha256'] or sha(base/'records.jsonl')!=m['baseline_records_sha256']:
         raise ValueError('Follow-up baseline changed')
-    companies={c['company_id']:c for c in json.loads((base/'cohort.json').read_text())['companies']}
+    companies={c['company_id']:c for c in json.loads((base/'cohort.json').read_text(encoding="utf-8"))['companies']}
     new=[]
     for o in m['archive_observations']:
         if sha(out/o['file'])!=o['sha256'] or o['sha256']!=o['archive_capture']['payload_sha256']:
@@ -101,7 +101,7 @@ def replay(out):
         when=parsedate_to_datetime(o['memento_datetime']).astimezone(timezone.utc)
         if when.strftime('%Y-%m-%dT%H:%M:%SZ')!=o['snapshot_at']:
             raise ValueError('Follow-up capture clock mismatch')
-        batch=normalize(json.loads((out/o['file']).read_text()),companies[o['company_id']],{'type':o['board_type']},
+        batch=normalize(json.loads((out/o['file']).read_text(encoding="utf-8")),companies[o['company_id']],{'type':o['board_type']},
             o['source_url'],o['observed_at'],o['snapshot_at'],o['archive_capture'])
         if len(batch)!=o['count']:
             raise ValueError('Follow-up archive count mismatch')
@@ -112,7 +112,7 @@ def replay(out):
     if len({r['record_id'] for r in merged})!=len(merged):
         raise ValueError('Repeated follow-up job observation')
     run=run_trend_pipeline(merged)
-    if [s.as_dict() for s in run.bundle.series]!=json.loads((out/'signals/series.json').read_text()) or run.coverage!=json.loads((out/'signals/coverage.json').read_text()):
+    if [s.as_dict() for s in run.bundle.series]!=json.loads((out/'signals/series.json').read_text(encoding="utf-8")) or run.coverage!=json.loads((out/'signals/coverage.json').read_text(encoding="utf-8")):
         raise ValueError('Follow-up feature replay mismatch')
     if to_payload(run.signals)!=records(out/'signals/trend_signals.jsonl'):
         raise ValueError('Follow-up scored signal replay mismatch')

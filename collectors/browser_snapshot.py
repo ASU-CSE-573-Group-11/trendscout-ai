@@ -21,7 +21,7 @@ def validate_url(url,domain):
 
 
 def capture(company_id,url,selector,out,timeout=25,driver_path=None,browser_binary=None):
-    cohort=json.loads((ROOT/'data/registry/cohort.json').read_text())
+    cohort=json.loads((ROOT/'data/registry/cohort.json').read_text(encoding="utf-8"))
     company=next(c for c in cohort['companies'] if c['company_id']==company_id)
     validate_url(url,company['domain'])
     if out.exists():raise ValueError('Refusing to overwrite a browser observation directory.')
@@ -48,7 +48,7 @@ def capture(company_id,url,selector,out,timeout=25,driver_path=None,browser_bina
         observed=utc_now();html=driver.page_source;final_url=driver.current_url
         validate_url(final_url,company['domain'])
         out.mkdir(parents=True)
-        (out/'rendered.html').write_text(html)
+        (out/'rendered.html').write_bytes((html).encode('utf-8'))
         manifest=dict(company_id=company_id,requested_url=url,response_url=final_url,observed_at=observed,
             source_snapshot_at=observed,source_clock='Current browser observation only; not an event or publication date.',
             method='selenium_current_render',readiness_selector=selector,
@@ -60,7 +60,7 @@ def capture(company_id,url,selector,out,timeout=25,driver_path=None,browser_bina
             limits=['Selector presence is not proof of board completeness; a reviewed site parser is required.',
                     'Iframe content is not included in the parent DOM; parse its official API or capture it separately.',
                     'Browser observation time cannot establish historical posting stock or participant decisions.'])
-        (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+        (out/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode('utf-8'))
         return manifest
     finally:driver.quit()
 
