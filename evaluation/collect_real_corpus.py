@@ -69,7 +69,7 @@ def collect(out: Path) -> None:
                 "limitations": ["Three cohort companies; release documents only.",
                                 "Cannot establish funding, hiring, trend growth, or independent corroboration.",
                                 "Human inclusion review and relevance judgments remain required."]}
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + '\n')
+    (out / "manifest.json").write_bytes((json.dumps(manifest, indent=2) + '\n').encode('utf-8'))
     print(json.dumps({"documents": len(records), "snapshot_sha256": manifest["snapshot_sha256"]}))
 
 

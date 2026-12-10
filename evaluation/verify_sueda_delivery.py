@@ -77,36 +77,36 @@ def verify(root=ROOT):
     if remaining_history_path.exists():
         from evaluation.remaining_history_review import build as build_remaining_history
         remaining_history=build_remaining_history(root)
-        if json.loads(remaining_history_path.read_text())!=remaining_history:
+        if json.loads(remaining_history_path.read_text(encoding="utf-8"))!=remaining_history:
             raise ValueError('Rebuild stale remaining-company history review')
     entity_check=None
     entity_path=root/'evaluation/submission/sueda-entity-source-check.json'
     if entity_path.exists():
         from evaluation.entity_source_check import build as build_entity_check
         entity_check=build_entity_check(root)
-        if json.loads(entity_path.read_text())!=entity_check:
+        if json.loads(entity_path.read_text(encoding="utf-8"))!=entity_check:
             raise ValueError('Rebuild stale entity source check')
     reconciliation=None
     reconciliation_path=root/'evaluation/mixed/relation-reconciliation.json'
     if reconciliation_path.exists():
         from evaluation.mixed_relation_reconciliation import build as build_reconciliation
         reconciliation=build_reconciliation(root)
-        if json.loads(reconciliation_path.read_text())!=reconciliation:
+        if json.loads(reconciliation_path.read_text(encoding="utf-8"))!=reconciliation:
             raise ValueError('Rebuild stale mixed relation reconciliation')
     from evaluation.ats_history import build as build_ats_history
     ats_result=build_ats_history(root/'evaluation/cohort-ats-history')
-    if json.loads((root/'evaluation/cohort-ats-history/review.json').read_text())!=ats_result:
+    if json.loads((root/'evaluation/cohort-ats-history/review.json').read_text(encoding="utf-8"))!=ats_result:
         raise ValueError('Rebuild stale ATS review')
     from evaluation.career_history import build as build_career_history
     career_result=build_career_history(root/'evaluation/cohort-history-followup')
-    if json.loads((root/'evaluation/cohort-history-followup/review.json').read_text())!=career_result:
+    if json.loads((root/'evaluation/cohort-history-followup/review.json').read_text(encoding="utf-8"))!=career_result:
         raise ValueError('Rebuild stale career history review')
     from evaluation.question_coverage import build as build_question_coverage
     from evaluation.funding_review import build as build_funding_review
     coverage_result=build_question_coverage(root)
     funding_result=build_funding_review(root)
     for name, expected in [('question-coverage.json',coverage_result),('funding-source-review.json',funding_result)]:
-        if json.loads((root/'evaluation/submission'/name).read_text()) != expected:
+        if json.loads((root/'evaluation/submission'/name).read_text(encoding="utf-8")) != expected:
             raise ValueError('Rebuild stale source assessment: '+name)
     from evaluation.cohort_identity import replay as replay_identity
     identity_result=replay_identity(root/'evaluation/cohort-identity-review')
@@ -122,12 +122,12 @@ def verify(root=ROOT):
     job_result = replay_jobs(root/'evaluation/cohort-job-history')
     source=root/'evaluation/sueda-delivery-corpus'
     replay_result=replay(source)
-    records=[json.loads(line) for line in (source/'records.jsonl').read_text().splitlines()]
+    records=[json.loads(line) for line in (source/'records.jsonl').read_text(encoding="utf-8").splitlines()]
     if len({r['record_id'] for r in records})!=len(records):
         raise ValueError('duplicate collection record IDs')
     if not {'news','public_voice','company'} <= {r['source_type'] for r in records}:
         raise ValueError('missing documentary source family')
-    study=[json.loads(line) for line in (source/'study-records.jsonl').read_text().splitlines()]
+    study=[json.loads(line) for line in (source/'study-records.jsonl').read_text(encoding="utf-8").splitlines()]
     expected=[r for r in records if r['source_type']!='reference' and r['published_at']
               and '2025-11-01'<=r['published_at']<'2026-11-21']
     exact_keys(study, lambda r: r['record_id'], [r['record_id'] for r in expected], 'study record IDs')

@@ -101,7 +101,7 @@ def finalize(directory):
         final_grading_file='pilot-session/final-grading.json',
         full_protocol_measurement_complete=False)
     pilot['protocol']['task_key_review_method']=METHOD
-    pilot_path.write_text(json.dumps(pilot,indent=2,ensure_ascii=False)+'\n')
+    pilot_path.write_bytes((json.dumps(pilot,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     if sha(raw_path)!=raw_digest:
         raise ValueError('Raw participant responses changed during finalization')
     return verify(directory)
@@ -159,7 +159,7 @@ def synchronize(directory):
         task_key_adjudication_file='pilot-session/task-key-adjudication.json',
         final_grading_file='pilot-session/final-grading.json',full_protocol_measurement_complete=False)
     pilot['protocol']['task_key_review_method']=METHOD
-    path.write_text(json.dumps(pilot,indent=2,ensure_ascii=False)+'\n')
+    path.write_bytes((json.dumps(pilot,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     return verify(directory)
 
 

@@ -28,7 +28,7 @@ def audit(directory):
     raw=read_json(directory/'pilot-session/responses.json')['responses']
     second={e['question_id']:e for e in review['entries']}
     policy=directory/'sueda-review/pilot-evidence-policy.md'
-    if 'Supported by one independent document or one operational signal' not in policy.read_text():
+    if 'Supported by one independent document or one operational signal' not in policy.read_text(encoding="utf-8"):
         raise ValueError('Evidence policy changed; re-review adjudication proposals')
     proposals=[]
     for qid in protocol['task_ids']:
@@ -56,7 +56,7 @@ def audit(directory):
         'proposals':proposals,'state_match_sensitivity':matches,
         'human_review_preserved':True,'final_adjudication_complete':False,
         'independent_entity_relation_agreement_established':False,
-        'input_sha256':{str(p.relative_to(directory)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
+        'input_sha256':{p.relative_to(directory).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in
             [review_path,policy,directory/'records.jsonl',directory/'pilot-session/protocol.json',directory/'pilot-session/responses.json']}}
 
 
@@ -64,7 +64,7 @@ if __name__=='__main__':
     directory=ROOT/'evaluation/real'
     result=audit(directory)
     path=directory/'pilot-session/task-key-adjudication-proposal.json'
-    path.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    path.write_bytes((json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'status':result['status'],'review_decisions':6,
         'state_disagreements':len(result['second_review']['state_differences_from_initial_key']),
         'state_match_sensitivity':result['state_match_sensitivity']},indent=2))

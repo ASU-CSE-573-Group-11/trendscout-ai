@@ -24,7 +24,7 @@ def normalized(manifest, directory):
         path=directory/entry['file']
         if digest(path)!=entry['sha256']:
             raise ValueError('cached feed checksum mismatch: '+entry['source_id'])
-        (company_feeds if entry['kind']=='company' else feeds)[entry['key']]=path.read_text()
+        (company_feeds if entry['kind']=='company' else feeds)[entry['key']]=path.read_text(encoding="utf-8")
     result=run_sueda_collection(live=False,feed_bodies=feeds,company_feed_bodies=company_feeds,
         cohort_path=directory/'cohort.json',sources_path=directory/'named_sources.json')
     for record in result['accepted']:
@@ -46,7 +46,7 @@ def collect(directory, overrides_path=None):
     directory.mkdir(parents=True)
     (directory/'sources').mkdir()
     cohort,sources=load_cohort(),load_named_sources()
-    overrides=json.loads(overrides_path.read_text()) if overrides_path else {}
+    overrides=json.loads(overrides_path.read_text(encoding="utf-8")) if overrides_path else {}
     endpoints=overrides.get('endpoints',{})
     for kind in ['news','public_voices']:
         for source in sources.get(kind,[]):
@@ -54,9 +54,9 @@ def collect(directory, overrides_path=None):
     for company in cohort['companies']:
         company['rss_url']=endpoints.get('company:'+company['company_id'],company.get('rss_url'))
     if overrides:
-        (directory/'endpoint-revision.json').write_text(json.dumps(overrides,indent=2)+'\n')
+        (directory/'endpoint-revision.json').write_bytes((json.dumps(overrides,indent=2)+'\n').encode('utf-8'))
     for name,value in [('cohort.json',cohort),('named_sources.json',sources)]:
-        (directory/name).write_text(json.dumps(value,indent=2)+'\n')
+        (directory/name).write_bytes((json.dumps(value,indent=2)+'\n').encode('utf-8'))
     entries=[]
     observed=utc_now()
     inputs=[(kind,s['source_id'],s['source_id'],s['rss_url'])
@@ -69,7 +69,7 @@ def collect(directory, overrides_path=None):
             body=fetch_text(url)
             path=directory/'sources'/f'{index:02d}.xml'
             path.write_text(body,encoding='utf-8')
-            entry.update(status='fetched',file=str(path.relative_to(directory)),sha256=digest(path))
+            entry.update(status='fetched',file=path.relative_to(directory).as_posix(),sha256=digest(path))
         except FetchError as exc:
             entry.update(status='unavailable',detail=str(exc))
         entries.append(entry)
@@ -84,18 +84,18 @@ def collect(directory, overrides_path=None):
     write_collection_bundle(result,directory)
     manifest['records_sha256']=digest(directory/'records.jsonl')
     manifest['record_count']=len(result['accepted'])
-    (directory/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (directory/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode('utf-8'))
     return manifest
 
 
 def replay(directory):
-    manifest=json.loads((directory/'manifest.json').read_text())
+    manifest=json.loads((directory/'manifest.json').read_text(encoding="utf-8"))
     for filename,key in [('cohort.json','cohort_sha256'),('named_sources.json','named_sources_sha256'),
                          ('records.jsonl','records_sha256')]:
         if digest(directory/filename)!=manifest[key]:
             raise ValueError('snapshot checksum mismatch: '+filename)
     result=normalized(manifest,directory)
-    stored=[json.loads(line) for line in (directory/'records.jsonl').read_text().splitlines()]
+    stored=[json.loads(line) for line in (directory/'records.jsonl').read_text(encoding="utf-8").splitlines()]
     if stored!=result['accepted'] or validate_records(stored):
         raise ValueError('replayed records differ from frozen records')
     return {'status':'replay_verified','records':len(stored),'sources':len(manifest['sources'])}

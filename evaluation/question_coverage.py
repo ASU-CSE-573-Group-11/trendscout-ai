@@ -55,13 +55,13 @@ def digest(path):
 
 
 def build(root=ROOT):
-    questions = json.loads((root/'evaluation/real/questions.json').read_text())['questions']
+    questions = json.loads((root/'evaluation/real/questions.json').read_text(encoding="utf-8"))['questions']
     if [q['question_id'] for q in questions] != EXPECTED_QUESTION_IDS or len(questions) != len(SPECS):
         raise ValueError('Question set changed: review coverage specifications.')
     inputs = list(PACKS.values()) + ['evaluation/real/questions.json', 'docs/source-policy.md', 'evaluation/submission/funding-source-review.json', 'evaluation/cohort-history-followup/review.json', 'evaluation/cohort-ats-history/review.json', 'evaluation/remaining-history-discovery/review.json']
     records = []
     for pack, name in PACKS.items():
-        for r in map(json.loads, (root/name).read_text().splitlines()):
+        for r in map(json.loads, (root/name).read_text(encoding="utf-8").splitlines()):
             # Avoid old mixed GitHub histories and duplicate LangChain job samples.
             if pack == 'mixed_context' and not (r['source_type'] == 'funding' or (r['source_type'] == 'job' and r['company_id'] == 'llamaindex')):
                 continue
@@ -118,10 +118,10 @@ def main():
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args(); result=build(); output=ROOT/OUTPUT
     if args.check:
-        if json.loads(output.read_text())!=result:
+        if json.loads(output.read_text(encoding="utf-8"))!=result:
             raise SystemExit('Coverage artifact differs from current frozen inputs; rebuild and review.')
     else:
-        output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+        output.write_bytes((json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps(result['summary'],indent=2))
 
 

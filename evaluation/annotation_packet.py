@@ -55,7 +55,7 @@ def build(directory):
     out.mkdir()
     write_rows(out / 'reviewed-entities.csv', entities)
     write_rows(out / 'reviewed-relations.csv', relations)
-    (out / 'candidates.json').write_text(json.dumps(candidates, indent=2) + '\n')
+    (out / 'candidates.json').write_bytes((json.dumps(candidates, indent=2) + '\n').encode('utf-8'))
     manifest = {
         'revision': 2,
         'base_snapshot_sha256': read_json(directory / 'manifest.json')['snapshot_sha256'],
@@ -70,7 +70,7 @@ def build(directory):
         'relation_sampling': '90 distinct documentary MENTIONS facts, round-robin by source document, plus the first 10 rejected original candidates. This is candidate classification, not a population sample of semantic relations.',
         'files': {name: sha(out / name) for name in ['candidates.json', 'reviewed-entities.csv', 'reviewed-relations.csv']},
     }
-    (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    (out / 'manifest.json').write_bytes((json.dumps(manifest, indent=2) + '\n').encode('utf-8'))
     return validate(out, records, read_json(directory / 'guidelines.json'))
 
 

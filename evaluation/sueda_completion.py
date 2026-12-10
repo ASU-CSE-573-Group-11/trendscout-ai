@@ -17,7 +17,7 @@ from evaluation.cohort_identity import replay as replay_identity
 
 
 def load_records(path):
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def report(root=ROOT):
@@ -26,25 +26,25 @@ def report(root=ROOT):
     if remaining_history_path.exists():
         from evaluation.remaining_history_review import build as build_remaining_history
         remaining_history=build_remaining_history(root)
-        if json.loads(remaining_history_path.read_text())!=remaining_history:
+        if json.loads(remaining_history_path.read_text(encoding="utf-8"))!=remaining_history:
             raise ValueError('Rebuild stale remaining-company history review')
     entity_check=None
     entity_path=root/'evaluation/submission/sueda-entity-source-check.json'
     if entity_path.exists():
         from evaluation.entity_source_check import build as build_entity_check
         entity_check=build_entity_check(root)
-        if json.loads(entity_path.read_text())!=entity_check:
+        if json.loads(entity_path.read_text(encoding="utf-8"))!=entity_check:
             raise ValueError('Rebuild stale entity source check')
     reconciliation=None
     reconciliation_path=root/'evaluation/mixed/relation-reconciliation.json'
     if reconciliation_path.exists():
         from evaluation.mixed_relation_reconciliation import build as build_reconciliation
         reconciliation=build_reconciliation(root)
-        if json.loads(reconciliation_path.read_text())!=reconciliation:
+        if json.loads(reconciliation_path.read_text(encoding="utf-8"))!=reconciliation:
             raise ValueError('Rebuild stale mixed relation reconciliation')
     from evaluation.ats_history import build as build_ats_history
     ats_history=build_ats_history(root/'evaluation/cohort-ats-history')
-    if json.loads((root/'evaluation/cohort-ats-history/review.json').read_text())!=ats_history:
+    if json.loads((root/'evaluation/cohort-ats-history/review.json').read_text(encoding="utf-8"))!=ats_history:
         raise ValueError('Rebuild stale ATS history review')
     from evaluation.career_history import build as build_career_history
     career_history=build_career_history(root/'evaluation/cohort-history-followup')
@@ -53,7 +53,7 @@ def report(root=ROOT):
     question_coverage=build_question_coverage(root)
     funding_review=build_funding_review(root)
     for name, expected in [('question-coverage.json',question_coverage),('funding-source-review.json',funding_review)]:
-        if json.loads((root/'evaluation/submission'/name).read_text()) != expected:
+        if json.loads((root/'evaluation/submission'/name).read_text(encoding="utf-8")) != expected:
             raise ValueError('Rebuild stale source assessment: '+name)
     history=root/'evaluation/cohort-history-v2'
     jobs=root/'evaluation/cohort-job-history'
@@ -62,8 +62,8 @@ def report(root=ROOT):
     mixed_review=verify_mixed_review(root/'evaluation/mixed')
     archive_followup=replay_archive_followup(root/'evaluation/cohort-archive-followup')
     identity_review=replay_identity(root/'evaluation/cohort-identity-review')
-    cohort=json.loads((history/'cohort.json').read_text())
-    job_manifest=json.loads((jobs/'manifest.json').read_text())
+    cohort=json.loads((history/'cohort.json').read_text(encoding="utf-8"))
+    job_manifest=json.loads((jobs/'manifest.json').read_text(encoding="utf-8"))
     weekly=load_records(history/'records.jsonl')
     documentary=load_records(root/'evaluation/sueda-delivery-corpus/study-records.jsonl')
     voices=load_records(root/'evaluation/sueda-evidence-extension/public-voice-records.jsonl')
@@ -139,7 +139,7 @@ def report(root=ROOT):
             *([] if pilot_summary['task_key_adjudication_complete'] else ['Independent task-key review and final correctness grading.'])],
         'pilot_measurement_limitations':study['measurement_limitations'],
         'complete_research_submission':False,
-        'input_sha256':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
+        'input_sha256':{p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in
             [history/'manifest.json',jobs/'manifest.json',
              root/'evaluation/cohort-identity-review/manifest.json',
              root/'evaluation/submission/question-coverage.json',
@@ -157,6 +157,6 @@ if __name__=='__main__':
     args=parser.parse_args()
     result=report()
     args.out.parent.mkdir(parents=True,exist_ok=True)
-    args.out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    args.out.write_bytes((json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     print(json.dumps({'history':result['history_verification'],'jobs':result['job_verification'],
         'agreement':result['agreement']['status'],'pilot_responses':result['pilot']['submitted_responses']},indent=2))

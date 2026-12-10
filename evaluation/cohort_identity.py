@@ -77,7 +77,7 @@ def collect(out):
     out.mkdir(parents=True);(out/'sources').mkdir()
     original=ROOT/'data/registry/cohort.json'
     (out/'cohort.json').write_bytes(original.read_bytes())
-    companies=[c for c in json.loads(original.read_text())['companies'] if c['status']=='included']
+    companies=[c for c in json.loads(original.read_text(encoding="utf-8"))['companies'] if c['status']=='included']
 
     def fetch(company):
         url=company.get('yc_url')
@@ -109,15 +109,15 @@ def collect(out):
             'No YC batch, funding event, hiring fact, incorporation identity or historical profile presence is inferred.',
             'Companies without a configured YC URL carry no verified or rejected YC membership claim.',
             'Name/domain support is a reproducible source check, not independent personal annotation.']}
-    (out/'manifest.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    (out/'manifest.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     return replay(out)
 
 
 def replay(out):
-    report=json.loads((out/'manifest.json').read_text())
+    report=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
     if sha(out/'cohort.json')!=report['cohort_sha256']:
         raise ValueError('Identity cohort checksum mismatch')
-    companies=[c for c in json.loads((out/'cohort.json').read_text())['companies'] if c['status']=='included']
+    companies=[c for c in json.loads((out/'cohort.json').read_text(encoding="utf-8"))['companies'] if c['status']=='included']
     checks=report['companies']
     if [r['company_id'] for r in checks]!=[c['company_id'] for c in companies]:
         raise ValueError('Incomplete identity-check cohort accounting')
@@ -141,10 +141,10 @@ def replay(out):
     if report.get('overlay_sha256'):
         if sha(out/'usable-profiles.json')!=report['overlay_sha256'] or sha(out/'source-review-decisions.json')!=report['source_review_sha256']:
             raise ValueError('Identity overlay checksum mismatch')
-        decisions=json.loads((out/'source-review-decisions.json').read_text())
+        decisions=json.loads((out/'source-review-decisions.json').read_text(encoding="utf-8"))
         if report.get('source_reviewed_mismatches')!=len(decisions['decisions']):
             raise ValueError('Identity mismatch summary count changed')
-        if overlay(out,report,decisions)!=json.loads((out/'usable-profiles.json').read_text()):
+        if overlay(out,report,decisions)!=json.loads((out/'usable-profiles.json').read_text(encoding="utf-8")):
             raise ValueError('Identity overlay differs from source checks')
     return {'status':'offline_replay_verified','companies_accounted_for':len(checks),
         'configured_urls_checked':sum(bool(c.get('yc_url')) for c in companies),
@@ -161,7 +161,7 @@ def overlay(out,report,decisions):
             raise ValueError('Invalid or duplicate source-review decision')
         if decision['source_sha256']!=row.get('sha256') or row['verification_status']!='profile_needs_review':
             raise ValueError('Mismatch decision is not bound to a fetched review candidate')
-        text=plain_text((out/row['file']).read_text())
+        text=plain_text((out/row['file']).read_text(encoding="utf-8"))
         passages=decision.get('source_passages')
         if not isinstance(passages,list) or not passages or any(not isinstance(q,str) or not q.strip() for q in passages):
             raise ValueError('Mismatch decision needs nonempty source passages')
@@ -185,14 +185,14 @@ def overlay(out,report,decisions):
 
 
 def write_overlay(out):
-    report=json.loads((out/'manifest.json').read_text())
-    decisions=json.loads((out/'source-review-decisions.json').read_text())
+    report=json.loads((out/'manifest.json').read_text(encoding="utf-8"))
+    decisions=json.loads((out/'source-review-decisions.json').read_text(encoding="utf-8"))
     result=overlay(out,report,decisions)
-    (out/'usable-profiles.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    (out/'usable-profiles.json').write_bytes((json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     report.update(overlay_sha256=sha(out/'usable-profiles.json'),
         source_review_sha256=sha(out/'source-review-decisions.json'),
         source_reviewed_mismatches=len(decisions['decisions']))
-    (out/'manifest.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    (out/'manifest.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
     return replay(out)
 
 

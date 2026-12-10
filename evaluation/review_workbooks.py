@@ -116,7 +116,7 @@ def review(directory):
     if audit.exists():
         raise ValueError('review already exists; preserve existing decisions')
     if any(row.get('label','').strip() for kind in ['entities','relations']
-           for row in csv.DictReader((work/f'sueda-{kind}.csv').open())):
+           for row in csv.DictReader((work/f'sueda-{kind}.csv').open(encoding="utf-8"))):
         raise ValueError('refusing to overwrite existing labels')
     qrels = read_json(directory/'source-reviewed-qrels.json')
     judgments = {(r['question_id'],r['record_id']):r for r in qrels['judgments']}

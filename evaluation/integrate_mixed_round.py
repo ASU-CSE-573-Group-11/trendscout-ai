@@ -156,10 +156,10 @@ def integrate(directory):
         graph['nodes'].extend(projection['nodes'])
         graph['edges'].extend(projection['edges'])
     write_json(out/'graph.json',graph)
-    (out/'evidence.jsonl').write_text(''.join(json.dumps(e)+'\n' for e in ledger))
-    (out/'records.ttl').write_text(serialize_rdf(records))
+    (out/'evidence.jsonl').write_bytes((''.join(json.dumps(e)+'\n' for e in ledger)).encode('utf-8'))
+    (out/'records.ttl').write_bytes((serialize_rdf(records)).encode('utf-8'))
     conforms, _, report = validate_shacl(records)
-    (out/'shacl-report.txt').write_text(report)
+    (out/'shacl-report.txt').write_bytes((report).encode('utf-8'))
 
     cohort=read_json(ROOT/'data/registry/cohort.json')
     variants={'no_graph':{'use_graph':False},'no_temporal_fields':{'use_temporal_fields':False},

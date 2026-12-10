@@ -66,7 +66,7 @@ def collect(out):
     if out.exists():
         raise ValueError(f'refusing to overwrite round: {out}')
     observed = utc_now()
-    cohort = json.loads((ROOT/'data/registry/cohort.json').read_text())
+    cohort = json.loads((ROOT/'data/registry/cohort.json').read_text(encoding="utf-8"))
     companies = {c['company_id']: c for c in cohort['companies']}
     sources, raw, records = [], {}, []
 
@@ -154,7 +154,7 @@ def collect(out):
             'Funding announcement publication is not automatically the funding event date.',
             'No public-voice coverage; no causal funding-to-hiring claim.',
             '45 source records include 24 weekly observations, not 45 independent documentary origins.']}
-    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    (out/'manifest.json').write_bytes((json.dumps(manifest,indent=2)+'\n').encode('utf-8'))
     print(json.dumps({'records':45,'out':str(out)},indent=2))
 
 
